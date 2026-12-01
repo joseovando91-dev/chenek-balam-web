@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proyecto social · El Chichonal · Equipo 5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --forest:#173a2c; --forest2:#2f6b52; --moss:#4f8a6a; --lagoon:#8fd3c1; --lagoon2:#2a8c8c;
+  --lava:#d4572a; --sulfur:#e8b04a; --sand:#f4efe4; --ink:#1c2620; --muted:#5d6a62; --line:#ddd5c4;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#0e1612;overflow:hidden;font-family:Outfit,system-ui,sans-serif;color:var(--ink)}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#deck{width:1600px;height:900px;position:relative;transform-origin:center center;flex:none}
+.slide{position:absolute;inset:0;background:var(--sand);overflow:hidden;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility .45s;border-radius:6px}
+.slide.on{opacity:1;visibility:visible}
+.pad{position:absolute;inset:0;padding:70px 90px 80px}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:700;letter-spacing:-.01em;line-height:1.05}
+h2{font-size:64px;color:var(--forest);margin-bottom:14px}
+.kicker{font-size:22px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--lava);margin-bottom:14px}
+.lead{font-size:32px;line-height:1.35;color:var(--muted);max-width:1250px}
+.lead b{color:var(--ink)}
+.foot{position:absolute;left:90px;right:90px;bottom:28px;display:flex;justify-content:space-between;font-size:17px;color:var(--muted)}
+.dark{background:var(--forest);color:#f4efe4}
+.dark h2{color:#f4efe4}.dark .card{color:var(--ink)}.dark .card h3{color:var(--ink)}.dark .lead{color:#cfe0d6}.dark .lead b{color:#fff}.dark .foot{color:#9fbfae}
+.bgimg{position:absolute;inset:0;background-size:cover;background-position:center}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,30,22,.92) 0%,rgba(14,30,22,.75) 45%,rgba(14,30,22,.1) 100%)}
+.cards{display:grid;gap:26px;margin-top:40px}
+.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}
+.card{background:#fffdf8;border:2px solid var(--line);border-radius:22px;padding:30px 32px}
+.card h3{font-size:31px;font-weight:700;margin-bottom:10px;line-height:1.15}
+.card p{font-size:25px;line-height:1.38;color:var(--muted)}
+.num{width:58px;height:58px;border-radius:50%;background:var(--forest);color:#fff;font-weight:800;font-size:28px;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.card.lava{border-top:8px solid var(--lava)}.card.sulfur{border-top:8px solid var(--sulfur)}.card.lagoon{border-top:8px solid var(--lagoon2)}.card.moss{border-top:8px solid var(--moss)}
+.photo{border-radius:22px;background-size:cover;background-position:center;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:60px;height:100%;align-items:center}
+.big3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:36px}
+.stat{background:#fffdf8;border-radius:24px;padding:30px 32px;border:2px solid var(--line)}
+.stat .l{font-size:22px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.stat .v{font-size:64px;font-weight:800;margin:8px 0 4px;letter-spacing:-.02em;white-space:nowrap}
+.stat .v small{font-size:34px;color:var(--muted);font-weight:600}
+.stat .d{display:inline-block;font-size:26px;font-weight:800;color:#fff;background:var(--moss);border-radius:99px;padding:4px 16px}
+.bars{margin-top:26px}
+.bar{display:grid;grid-template-columns:200px 1fr 120px;gap:18px;align-items:center;margin:14px 0;font-size:24px}
+.bar .track{height:36px;background:#e8e1d2;border-radius:10px;overflow:hidden;position:relative}
+.bar .fill{height:100%;border-radius:10px;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.slide.on .bar .fill{width:var(--w)}
+.bar b{text-align:right;font-size:26px}
+.mx{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:30px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:30px}
+.mat{display:grid;gap:8px 26px;padding:12px 22px;border-left:4px solid var(--ink);border-right:4px solid var(--ink);border-radius:12px;text-align:right;background:#fffdf8}
+.eq{font-size:26px;line-height:1.6;margin-top:28px;background:#fffdf8;border-radius:18px;padding:20px 28px;border:2px solid var(--line)}
+.eq .r{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:24px}
+.hl{background:#fde9a8;border-radius:6px;padding:0 6px}
+.quote{font-family:Fraunces,Georgia,serif;font-size:34px;line-height:1.3;color:var(--forest)}
+.tag{display:inline-block;font-size:20px;font-weight:700;padding:6px 16px;border-radius:99px;background:#e3f2e8;color:#1d5b37;margin:0 8px 8px 0}
+.shots{display:flex;gap:24px;justify-content:center;align-items:flex-start}
+.shots img{height:520px;border-radius:18px;box-shadow:0 14px 34px rgba(0,0,0,.2);border:6px solid #fff}
+.member{background:#fffdf8;border:2px solid var(--line);border-radius:22px;padding:26px 28px}
+.member .n{font-size:27px;font-weight:700;line-height:1.2}
+.member .r{font-size:21px;color:var(--lava);font-weight:700;margin:6px 0 12px;text-transform:uppercase;letter-spacing:.06em}
+.member ul{padding-left:22px;font-size:22px;color:var(--muted);line-height:1.5}
+/* controles */
+#hud{position:fixed;right:12px;top:14px;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:99px;background:rgba(0,0,0,.6);color:#fff;font-size:14px;opacity:0;transition:opacity .3s;z-index:20}
+body:hover #hud,#hud.show{opacity:1}
+#hud button{font:inherit;font-weight:600;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:7px 14px;cursor:pointer}
+#prog{position:fixed;left:0;top:0;height:5px;background:var(--lava);z-index:21;transition:width .3s}
+#count{margin-left:4px;font-variant-numeric:tabular-nums}
+#notes{position:fixed;right:0;top:0;bottom:0;width:min(440px,92vw);background:#fffdf8;color:var(--ink);padding:26px 24px 80px;overflow-y:auto;transform:translateX(100%);transition:transform .3s;z-index:25;box-shadow:-10px 0 30px rgba(0,0,0,.3)}
+#notes.on{transform:none}
+#notes h4{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--lava);margin-bottom:10px}
+#notes p{font-size:18px;line-height:1.55;margin-bottom:12px}
+#notes .close{position:absolute;top:14px;right:16px;border:0;background:none;font-size:26px;cursor:pointer;color:var(--muted)}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div id="viewport"><div id="deck">
+
+<!-- 1 PORTADA -->
+<section class="slide dark" data-notes="Buenas tardes. Somos el Equipo 5 de Álgebra Lineal. Durante este proyecto trabajamos con una agencia de servicios ecoturísticos ubicada en Chapultenango, Chiapas.">
+ <div class="bgimg" style="background-image:url(/presentacion-el-chichonal/img/grupo-crater.jpg);background-position:70% center"></div>
+ <div class="shade"></div>
+ <div class="pad" style="display:flex;flex-direction:column;justify-content:center">
+  <div class="kicker" style="color:var(--sulfur)">Proyecto social · Aprendizaje-Servicio</div>
+  <h1 style="font-size:84px;max-width:900px;color:#fff">Digitalización y marketing digital para una agencia ecoturística</h1>
+  <p class="lead" style="margin-top:26px;max-width:820px;color:#e2eee7">Socio: <b>Servicios Turísticos El Chichonal</b> · Chapultenango, Chiapas</p>
+  <div style="margin-top:44px;font-size:24px;line-height:1.6;color:#cfe0d6;max-width:820px">
+   <b style="color:#fff">Equipo 5:</b> Ovando Pérez Cristian Alfredo · Morales de los Santos Itzury Yosselin · Domínguez Ramos Daniela Montserrat · Cruz Aguilar Miguel Ángel
+  </div>
+ </div>
+ <div class="foot"><span>Álgebra Lineal · Ingeniería en Gestión Empresarial · TecNM Campus Tuxtla Gutiérrez</span><span>2026</span></div>
+</section>
+
+<!-- 2 INICIO -->
+<section class="slide" data-notes="Este es el volcán Chichonal. Su erupción de 1982 dejó esta laguna dentro del cráter, y hoy es un destino ecoturístico. La agencia local tiene un lugar increíble que ofrecer, pero le costaba darlo a conocer en internet. Por eso decidimos ayudarla: como futuros ingenieros en gestión empresarial podemos aportar organización, datos y estrategia.">
+ <div class="pad"><div class="split">
+  <div class="photo" style="height:740px;background-image:url(/presentacion-el-chichonal/img/laguna.jpg);background-position:center 60%"></div>
+  <div>
+   <div class="kicker">¿Por qué este proyecto?</div>
+   <h2 style="font-size:70px">Un destino increíble que casi nadie veía en internet</h2>
+   <p class="lead" style="margin-top:24px">La erupción de <b>1982</b> formó esta laguna dentro del cráter del Chichonal. Hoy es un destino ecoturístico, pero la agencia local <b>no lograba aprovechar las redes</b> para darlo a conocer.</p>
+   <p class="lead" style="margin-top:22px">Como estudiantes de Gestión Empresarial podíamos aportar <b>organización, datos y estrategia</b>.</p>
+  </div>
+ </div></div>
+ <div class="foot"><span>Inicio</span><span>2</span></div>
+</section>
+
+<!-- 3 DIAGNÓSTICO -->
+<section class="slide" data-notes="Al comenzar, identificamos que la empresa tenía dificultades para aprovechar las herramientas digitales. Sus encargados no estaban completamente familiarizados con las nuevas tecnologías, lo que complicaba la administración de sus redes sociales, la creación de contenido y la actualización de su información. También enfrentamos una dificultad como equipo: la distancia entre Tuxtla Gutiérrez y Chapultenango, por lo que tuvimos que organizarnos mediante reuniones virtuales y llamadas.">
+ <div class="pad">
+  <div class="kicker">Diagnóstico del problema</div>
+  <h2>¿Qué encontramos al llegar?</h2>
+  <div class="cards c4">
+   <div class="card lava"><h3>Poca experiencia digital</h3><p>Los encargados no estaban familiarizados con las nuevas tecnologías.</p></div>
+   <div class="card lava"><h3>Redes difíciles de administrar</h3><p>Publicar con constancia y responder mensajes era complicado.</p></div>
+   <div class="card lava"><h3>Contenido e información desactualizados</h3><p>Faltaban fotos, videos y datos al día de los recorridos.</p></div>
+   <div class="card sulfur"><h3>Reto del equipo: la distancia</h3><p>Tuxtla Gutiérrez – Chapultenango. Nos organizamos con reuniones virtuales y llamadas.</p></div>
+  </div>
+  <p class="lead" style="margin-top:44px"><b>Problema central:</b> la agencia tenía un buen producto turístico, pero <b>poca visibilidad y poca organización digital</b> para atraer y atender clientes.</p>
+ </div>
+ <div class="foot"><span>Socio y problema</span><span>3</span></div>
+</section>
+
+<!-- 4 OBJETIVO Y SOLUCIÓN -->
+<section class="slide" data-notes="Nuestro objetivo fue mejorar la presencia de la agencia en internet, aumentar su alcance y facilitar la organización de sus actividades y contactos. Para lograrlo propusimos cuatro acciones principales: desarrollar una aplicación digital de organización, implementar una estrategia de marketing, fortalecer sus redes sociales y actualizar su presencia en Google.">
+ <div class="pad">
+  <div class="kicker">Objetivo y justificación</div>
+  <h2>Más alcance, más orden</h2>
+  <p class="lead">Mejorar la presencia de la agencia en internet, <b>aumentar su alcance</b> y <b>facilitar la organización</b> de sus actividades y contactos.</p>
+  <div class="cards c4">
+   <div class="card"><div class="num">1</div><h3>Aplicación de organización</h3><p>Contactos, actividades, pendientes y recordatorios en un solo lugar.</p></div>
+   <div class="card"><div class="num">2</div><h3>Estrategia de marketing</h3><p>Qué publicar, cómo y cuándo en cada plataforma.</p></div>
+   <div class="card"><div class="num">3</div><h3>Redes sociales</h3><p>Administración de Facebook y apertura de TikTok.</p></div>
+   <div class="card"><div class="num">4</div><h3>Presencia en Google</h3><p>Información actualizada para que los turistas la encuentren.</p></div>
+  </div>
+ </div>
+ <div class="foot"><span>Objetivos y solución</span><span>4</span></div>
+</section>
+
+<!-- 5 FUNDAMENTO: MATRICES -->
+<section class="slide" data-notes="Aquí conectamos el proyecto con Álgebra Lineal. Modelamos la operación de la agencia con una matriz A: el primer renglón son los márgenes por orden de cada paquete, el segundo las jornadas de guía y el tercero los despachos de transporte. El vector x son las órdenes del mes. Con un solo producto A por x obtenemos al mismo tiempo el margen, las guías y el transporte que necesita el plan, y los comparamos con los costos fijos y los límites de recursos.">
+ <div class="pad">
+  <div class="kicker">Fundamento · Álgebra Lineal</div>
+  <h2>El negocio como una matriz: A · x</h2>
+  <p class="lead">Cada <b>renglón</b> de A describe una orden de cada paquete; el vector <b>x</b> dice cuántas órdenes vendemos en el mes.</p>
+  <div class="mx">
+   <span>A =</span>
+   <div class="mat" style="grid-template-columns:repeat(3,auto)"><span>8,750</span><span>12,000</span><span>18,750</span><span>2</span><span>2</span><span>3</span><span>2</span><span>1</span><span>1</span></div>
+   <span>x =</span>
+   <div class="mat"><span>4</span><span>5</span><span>2</span></div>
+   <span>A·x =</span>
+   <div class="mat"><span>$132,500</span><span>24</span><span>15</span></div>
+  </div>
+  <div class="eq">
+   <div class="r"><b>Margen:</b> 8,750·4 + 12,000·5 + 18,750·2 = $132,500 <span class="hl">≥ costos fijos $128,108</span></div>
+   <div class="r"><b>Guías:</b> 2·4 + 2·5 + 3·2 = 24 <span class="hl">≤ 26 disponibles</span> &nbsp; <b>Transporte:</b> 2·4 + 1·5 + 1·2 = 15 <span class="hl">≤ 16</span></div>
+  </div>
+ </div>
+ <div class="foot"><span>Paquetes A Académico · B Ecoturismo · C Expedición científica · datos de la Semana 6</span><span>5</span></div>
+</section>
+
+<!-- 6 FUNDAMENTO: INDICADORES -->
+<section class="slide" data-notes="También usamos matemáticas para medir resultados. Para saber cuánto creció cada indicador usamos la variación porcentual: valor final menos valor inicial, entre el inicial. Por ejemplo, las visualizaciones pasaron de 1,189 a 1,699, lo que da un crecimiento de 43 por ciento. Y la tasa de interacción nos dice qué parte de quienes ven el contenido realmente reacciona.">
+ <div class="pad">
+  <div class="kicker">Fundamento · Medición</div>
+  <h2>¿Cómo medimos si funcionó?</h2>
+  <div class="cards c2">
+   <div class="card lagoon">
+    <h3>Variación porcentual</h3>
+    <p style="font-size:30px;color:var(--ink);margin:14px 0">Δ% = (final − inicial) ÷ inicial</p>
+    <p>Visualizaciones: (1,699 − 1,189) ÷ 1,189 = <b style="color:var(--ink)">0.43 → +43%</b></p>
+   </div>
+   <div class="card moss">
+    <h3>Tasa de interacción</h3>
+    <p style="font-size:30px;color:var(--ink);margin:14px 0">interacciones ÷ visualizaciones</p>
+    <p>Corte final: 34 ÷ 1,699 = <b style="color:var(--ink)">2%</b> de quienes ven el contenido reaccionan.</p>
+   </div>
+  </div>
+  <p class="lead" style="margin-top:40px">Comparamos <b>antes y después</b> con los datos del panel de Meta y con nuestros registros de seguimiento.</p>
+ </div>
+ <div class="foot"><span>Fundamento</span><span>6</span></div>
+</section>
+
+<!-- 7 DESARROLLO: APP -->
+<section class="slide" data-notes="Durante el desarrollo trabajamos con diferentes herramientas. Creamos una aplicación digital para organizar contactos, actividades, pendientes y recordatorios, y un tablero CRM con los indicadores clave del negocio: ingresos, costos, uso de guías y transporte, rutas y redes sociales.">
+ <div class="pad"><div class="split" style="grid-template-columns:1.25fr 1fr">
+  <div><img src="/presentacion-el-chichonal/img/crm.jpg" alt="Tablero CRM El Chichonal" style="width:100%;border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.2);border:6px solid #fff"></div>
+  <div>
+   <div class="kicker">Diseño y desarrollo</div>
+   <h2>Aplicación de organización y tablero CRM</h2>
+   <p class="lead" style="margin-top:14px">Reúne en un solo lugar:</p>
+   <div style="margin-top:18px"><span class="tag">Contactos</span><span class="tag">Actividades</span><span class="tag">Pendientes</span><span class="tag">Recordatorios</span><span class="tag">Costos y margen</span><span class="tag">Rutas de transporte</span><span class="tag">Métricas de redes</span></div>
+   <p class="lead" style="margin-top:22px;font-size:26px">chenek-balam-web.vercel.app/crm-el-chichonal</p>
+  </div>
+ </div></div>
+ <div class="foot"><span>Desarrollo</span><span>7</span></div>
+</section>
+
+<!-- 8 DESARROLLO: REDES -->
+<section class="slide" data-notes="También apoyamos en la administración de Facebook y en la creación de una cuenta de TikTok, donde se pudiera compartir contenido relacionado con los destinos, recorridos y experiencias que ofrece la agencia. Además, orientamos a los encargados sobre la elaboración de fotografías, videos, publicaciones y horarios adecuados para cada plataforma. Para mantener la comunicación utilizamos WhatsApp y Zoom, debido a la distancia que existía entre nuestro equipo y la empresa.">
+ <div class="pad">
+  <div class="kicker">Implementación</div>
+  <h2>Redes sociales y capacitación</h2>
+  <div class="cards c3">
+   <div class="card lagoon"><h3>Facebook</h3><p>Apoyo en la administración de la página «Servicios Turísticos Chichonal».</p></div>
+   <div class="card lagoon"><h3>TikTok</h3><p>Creación de la cuenta para compartir destinos, recorridos y experiencias.</p></div>
+   <div class="card lagoon"><h3>Comunicación a distancia</h3><p>WhatsApp y Zoom para coordinar con el socio desde Tuxtla.</p></div>
+  </div>
+  <div class="card" style="margin-top:26px;display:flex;gap:40px;align-items:center">
+   <h3 style="margin:0;min-width:300px">Orientamos a los encargados en:</h3>
+   <div><span class="tag">📷 Fotografías</span><span class="tag">🎬 Videos</span><span class="tag">📝 Publicaciones</span><span class="tag">🕒 Horarios por plataforma</span></div>
+  </div>
+ </div>
+ <div class="foot"><span>Implementación</span><span>8</span></div>
+</section>
+
+<!-- 9 EVIDENCIAS -->
+<section class="slide" data-notes="Este es el tipo de contenido que la agencia ya genera en sus recorridos y que ahora puede aprovechar: grupos en el mirador, la laguna del cráter, paisajes de Chapultenango. Un video sobre el volcán llegó a casi 3,900 vistas.">
+ <div class="pad">
+  <div class="kicker">Evidencias</div>
+  <h2>El contenido que ahora sí se comparte</h2>
+  <div style="display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:290px 290px;gap:22px;margin-top:30px">
+   <div class="photo" style="grid-row:1/3;background-image:url(/presentacion-el-chichonal/img/grupo-bandera.jpg)"></div>
+   <div class="photo" style="background-image:url(/presentacion-el-chichonal/img/mirador.jpg)"></div>
+   <div class="photo" style="background-image:url(/presentacion-el-chichonal/img/grupo-crater.jpg)"></div>
+  </div>
+ </div>
+ <div class="foot"><span>Recorridos del socio al cráter del Chichonal · fotos compartidas por la agencia</span><span>9</span></div>
+</section>
+
+<!-- 10 RESULTADOS ANTES/DESPUÉS -->
+<section class="slide" data-notes="Después de implementar nuestras estrategias comenzamos a observar resultados favorables. En nuestros registros de seguimiento, las visualizaciones pasaron de 1,189 a 1,699, las interacciones de 25 a 34 y los seguidores nuevos de 3 a 13. En otro corte de estadísticas se registraron 2,427 visualizaciones, 408 interacciones, 11 conversaciones iniciadas y 5 seguidores nuevos.">
+ <div class="pad">
+  <div class="kicker">Resultados · antes y después</div>
+  <h2>La página empezó a moverse</h2>
+  <div class="big3">
+   <div class="stat"><div class="l">Visualizaciones</div><div class="v">1,699 <small>de 1,189</small></div><span class="d">+43%</span></div>
+   <div class="stat"><div class="l">Interacciones</div><div class="v">34 <small>de 25</small></div><span class="d">+36%</span></div>
+   <div class="stat"><div class="l">Seguidores nuevos</div><div class="v">13 <small>de 3</small></div><span class="d">4.3 veces</span></div>
+  </div>
+  <div class="card" style="margin-top:30px;display:flex;justify-content:space-between;align-items:center;gap:30px">
+   <h3 style="margin:0;font-size:28px">Otro corte de estadísticas</h3>
+   <div style="display:flex;gap:46px;font-size:24px;color:var(--muted)">
+    <div><b style="font-size:40px;color:var(--ink)">2,427</b><br>visualizaciones</div>
+    <div><b style="font-size:40px;color:var(--ink)">408</b><br>interacciones</div>
+    <div><b style="font-size:40px;color:var(--lava)">11</b><br>conversaciones</div>
+    <div><b style="font-size:40px;color:var(--ink)">5</b><br>seguidores</div>
+   </div>
+  </div>
+ </div>
+ <div class="foot"><span>Fuente: registros de seguimiento del equipo, Facebook, noviembre 2026</span><span>10</span></div>
+</section>
+
+<!-- 11 RESULTADOS META -->
+<section class="slide" data-notes="Esto lo confirma el propio panel de Meta en periodos de 28 días: las visualizaciones subieron de 6,647 a 7,397 y los seguidores nuevos pasaron de 7 a 21, es decir, se triplicaron. Aquí están las capturas del panel. Como límite, el panel no reporta ventas: todavía falta medir cuántos mensajes terminan en una reservación.">
+ <div class="pad"><div class="split" style="grid-template-columns:1fr 1.05fr;gap:50px">
+  <div>
+   <div class="kicker">Resultados · panel de Meta</div>
+   <h2>Últimos 28 días</h2>
+   <div class="bars">
+    <div style="font-size:22px;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase">Visualizaciones</div>
+    <div class="bar"><span>1.ª consulta</span><div class="track"><div class="fill" style="--w:89.9%;background:#b9c7bd"></div></div><b>6,647</b></div>
+    <div class="bar"><span>3.ª consulta</span><div class="track"><div class="fill" style="--w:100%;background:var(--lagoon2)"></div></div><b>7,397</b></div>
+    <div style="font-size:22px;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-top:26px">Seguidores nuevos</div>
+    <div class="bar"><span>1.ª consulta</span><div class="track"><div class="fill" style="--w:33.3%;background:#b9c7bd"></div></div><b>7</b></div>
+    <div class="bar"><span>3.ª consulta</span><div class="track"><div class="fill" style="--w:100%;background:var(--lava)"></div></div><b>21</b></div>
+   </div>
+   <p class="lead" style="margin-top:22px;font-size:26px"><b>Límite:</b> el panel no mide ventas; falta registrar cuántos mensajes terminan en reservación.</p>
+  </div>
+  <div class="shots"><img src="/presentacion-el-chichonal/img/meta-1.jpg" alt="Panel de Meta, primera consulta"><img src="/presentacion-el-chichonal/img/meta-3.jpg" alt="Panel de Meta, tercera consulta"></div>
+ </div></div>
+ <div class="foot"><span>Capturas del panel profesional de Facebook · página «Servicios Turísticos Chichonal»</span><span>11</span></div>
+</section>
+
+<!-- 12 OPINIÓN DEL SOCIO -->
+<section class="slide dark" data-notes="También solicitamos la opinión de los encargados para conocer su experiencia con las herramientas implementadas. Su respuesta fue favorable: mencionaron que las estrategias sí les ayudaron, que ahora les resultaba más fácil organizarse y que las explicaciones fueron claras. También destacaron la importancia de las promociones en redes sociales como TikTok, Instagram y Facebook. Como recomendación, señalaron que todavía se puede mejorar la promoción y la atención al cliente. Esto es su opinión; el impacto medido lo vimos en los resultados anteriores.">
+ <div class="bgimg" style="background-image:url(/presentacion-el-chichonal/img/mirador.jpg);opacity:.18"></div>
+ <div class="pad">
+  <div class="kicker" style="color:var(--sulfur)">Opinión del socio</div>
+  <h2>Lo que nos dijeron los encargados</h2>
+  <div class="cards c3" style="margin-top:40px">
+   <div class="card" style="background:rgba(255,255,255,.95)"><p class="quote">Las estrategias sí nos ayudaron.</p></div>
+   <div class="card" style="background:rgba(255,255,255,.95)"><p class="quote">Ahora es más fácil organizarnos.</p></div>
+   <div class="card" style="background:rgba(255,255,255,.95)"><p class="quote">Las explicaciones fueron claras.</p></div>
+  </div>
+  <div class="cards c2" style="margin-top:26px">
+   <div class="card" style="background:rgba(255,255,255,.95)"><h3>Destacaron</h3><p>La importancia de las promociones en TikTok, Instagram y Facebook.</p></div>
+   <div class="card" style="background:rgba(255,255,255,.95);border-top:8px solid var(--sulfur)"><h3>Recomendaron mejorar</h3><p>La promoción y la atención al cliente.</p></div>
+  </div>
+ </div>
+ <div class="foot"><span>Retroalimentación del socio (opinión, distinta del impacto medido)</span><span>12</span></div>
+</section>
+
+<!-- 13 CONCLUSIONES PERSONALES -->
+<section class="slide" data-notes="Ahora cada integrante comparte su conclusión personal: qué aportó, qué aprendió y cómo benefició nuestra solución al socio.">
+ <div class="pad">
+  <div class="kicker">Conclusiones personales</div>
+  <h2>¿Qué aporté, qué aprendí, cómo ayudó al socio?</h2>
+  <div class="cards c4" style="margin-top:34px">
+   <div class="member"><div class="n">Ovando Pérez Cristian Alfredo</div><div class="r">Coordinación</div><ul><li>Qué aporté</li><li>Qué aprendí</li><li>Qué mejoraría</li></ul></div>
+   <div class="member"><div class="n">Morales de los Santos Itzury Yosselin</div><div class="r">Datos y evidencias</div><ul><li>Qué aporté</li><li>Qué aprendí</li><li>Qué mejoraría</li></ul></div>
+   <div class="member"><div class="n">Domínguez Ramos Daniela Montserrat</div><div class="r">Responsable técnico</div><ul><li>Qué aporté</li><li>Qué aprendí</li><li>Qué mejoraría</li></ul></div>
+   <div class="member"><div class="n">Cruz Aguilar Miguel Ángel</div><div class="r">Enlace con el socio</div><ul><li>Qué aporté</li><li>Qué aprendí</li><li>Qué mejoraría</li></ul></div>
+  </div>
+ </div>
+ <div class="foot"><span>Cada integrante expone su conclusión de viva voz</span><span>13</span></div>
+</section>
+
+<!-- 14 CONCLUSIÓN Y CIERRE -->
+<section class="slide dark" data-notes="Como equipo, este proyecto nos permitió comprender que la tecnología puede ser una herramienta muy importante para el crecimiento de una empresa, incluso cuando sus integrantes no tienen mucha experiencia en el ámbito digital. Aprendimos a trabajar en equipo, resolver dificultades de comunicación, utilizar herramientas tecnológicas y aplicar conocimientos de administración y marketing. Aunque todavía existen áreas de oportunidad, consideramos que logramos aportar una solución práctica que la empresa puede continuar utilizando. Finalmente, comprendimos que no se trata solamente de implementar herramientas digitales, sino de enseñar a utilizarlas y demostrar cómo pueden generar nuevas oportunidades de crecimiento. Gracias.">
+ <div class="bgimg" style="background-image:url(/presentacion-el-chichonal/img/laguna.jpg);background-position:center 30%"></div>
+ <div class="shade"></div>
+ <div class="pad" style="display:flex;flex-direction:column;justify-content:center">
+  <div class="kicker" style="color:var(--sulfur)">Conclusión</div>
+  <h1 style="font-size:66px;max-width:960px;color:#fff">No basta con implementar herramientas digitales: hay que enseñar a usarlas.</h1>
+  <p class="lead" style="margin-top:26px;max-width:860px">Dejamos una <b>solución práctica</b> que la agencia puede seguir usando. Recomendación: <b>publicar con constancia</b>, responder rápido los mensajes y <b>medir cuántos terminan en reservación</b>.</p>
+  <h1 style="font-size:96px;color:var(--lagoon);margin-top:44px">¡Gracias!</h1>
+  <p style="margin-top:28px;font-size:19px;color:#a9c6b6;max-width:880px">Fuentes: panel profesional de Meta (Facebook) del socio; registros de seguimiento del Equipo 5; Anton y Rorres (2014), <i>Elementary Linear Algebra</i>; Lay et al. (2016), <i>Linear Algebra and Its Applications</i>.</p>
+ </div>
+ <div class="foot"><span>Equipo 5 · Álgebra Lineal ApS</span><span>14</span></div>
+</section>
+
+</div></div>
+
+<div id="hud">
+ <button id="bPrev" type="button">◀</button><button id="bNext" type="button">▶</button>
+ <button id="bNotes" type="button">Notas (N)</button><button id="bFull" type="button">Pantalla completa (F)</button>
+ <span id="count"></span>
+</div>
+<aside id="notes"><button class="close" id="nClose" type="button">×</button><h4>Guion de esta diapositiva</h4><div id="nText"></div></aside>
+
+<script>
+const slides=[...document.querySelectorAll(".slide")],deck=document.getElementById("deck");
+let i=0;
+function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);deck.style.transform=`scale(${s})`;}
+function go(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.classList.toggle("on",k===i));
+ document.getElementById("prog").style.width=((i+1)/slides.length*100)+"%";document.getElementById("count").textContent=`${i+1} / ${slides.length}`;
+ const nt=document.getElementById("nText");nt.textContent="";(slides[i].dataset.notes||"").split(/(?<=\.)\s+(?=[A-ZÁÉÍÓÚÑ¿])/).forEach(t=>{const p=document.createElement("p");p.textContent=t;nt.append(p);});
+ try{history.replaceState(null,"","#s"+(i+1));}catch(e){}}
+function toggleNotes(){document.getElementById("notes").classList.toggle("on");}
+function full(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});}catch(e){}}
+addEventListener("keydown",e=>{if(["ArrowRight","PageDown"," ","Enter"].includes(e.key)){e.preventDefault();go(i+1);}
+ else if(["ArrowLeft","PageUp","Backspace"].includes(e.key)){e.preventDefault();go(i-1);}
+ else if(e.key==="Home")go(0);else if(e.key==="End")go(slides.length-1);
+ else if(e.key.toLowerCase()==="n")toggleNotes();else if(e.key.toLowerCase()==="f")full();});
+document.getElementById("viewport").addEventListener("click",e=>{if(e.target.closest("a"))return;go(e.clientX>innerWidth/2?i+1:i-1);});
+let tx=null;addEventListener("touchstart",e=>{tx=e.touches[0].clientX;},{passive:true});
+addEventListener("touchend",e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40)go(dx<0?i+1:i-1);tx=null;});
+document.getElementById("bPrev").onclick=()=>go(i-1);document.getElementById("bNext").onclick=()=>go(i+1);
+document.getElementById("bNotes").onclick=toggleNotes;document.getElementById("nClose").onclick=toggleNotes;document.getElementById("bFull").onclick=full;
+const hud=document.getElementById("hud");let ht;addEventListener("touchstart",()=>{hud.classList.add("show");clearTimeout(ht);ht=setTimeout(()=>hud.classList.remove("show"),2500);},{passive:true});
+addEventListener("resize",fit);fit();
+const h=parseInt((location.hash.match(/s(\d+)/)||[])[1]||"1",10);go(h-1);
+</script>
+</body>
+</html>

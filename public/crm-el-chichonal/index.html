@@ -107,6 +107,27 @@ input[type=range]{width:100%;accent-color:var(--lava)}
 .lead b{display:block}
 .lead .row{justify-content:space-between;margin-top:4px}
 .lead select{padding:4px 6px;font-size:12px;width:auto}
+.learn{background:#eef5f0;border:1px solid #cfe3d6;border-radius:12px;padding:0;margin:0 0 14px;font-size:14px}
+@media (prefers-color-scheme: dark){.learn{background:#18261e;border-color:#2c4636}}
+.learn>summary{cursor:pointer;padding:11px 14px;font-weight:600;color:var(--forest);list-style:none}
+.learn>summary::-webkit-details-marker{display:none}
+.learn>summary::before{content:"💡 ";}
+.learn[open]>summary{border-bottom:1px solid #cfe3d6}
+.learn .in{padding:10px 16px 14px}
+.learn .in p{margin:6px 0}
+.learn ol,.learn ul{margin:6px 0;padding-left:20px}
+.steps4{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:8px}
+.steps4 div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px}
+.steps4 b{display:block;color:var(--lava);font-size:12px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.hl{background:#fff3c4;border-radius:4px;padding:0 3px}
+@media (prefers-color-scheme: dark){.hl{background:#4a3d12}}
+.dotrow{font-family:"JetBrains Mono",monospace;font-size:13.5px;padding:8px 10px;border-radius:8px;background:var(--bg);margin:6px 0;overflow-x:auto;white-space:nowrap}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.toolbar a,.toolbar button{font:inherit;font-size:13px;font-weight:600;color:#f6f2e8;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:6px 12px;text-decoration:none;cursor:pointer}
+body.big main{zoom:1.3}
+body.big .tip{font-size:15px}
+.real{font-size:12px;background:#e3f2e8;color:#1d5b37;border-radius:10px;padding:8px 10px;margin-bottom:12px}
+@media (prefers-color-scheme: dark){.real{background:#1f3a2a;color:#a6e3bd}}
 footer{max-width:1180px;margin:0 auto;padding:6px 18px 30px;color:var(--muted);font-size:12px}
 .hidden{display:none}
 </style>
@@ -121,7 +142,8 @@ footer{max-width:1180px;margin:0 auto;padding:6px 18px 30px;color:var(--muted);f
     <p>Chapultenango, Chiapas · Tablero de indicadores clave y herramienta de decisión</p>
    </div>
   </div>
-  <div style="margin-top:10px"><span class="badge">Álgebra Lineal · ApS</span><span class="badge">Equipo 5 · ITTG</span><span class="badge">Datos: Semanas 5–10</span></div>
+  <div style="margin-top:10px"><span class="badge">Álgebra Lineal · ApS</span><span class="badge">Equipo 5 · ITTG</span><span class="badge">Datos: Semanas 5–13</span></div>
+  <div class="toolbar"><button id="bigBtn" type="button">🔍 Modo exposición (letra grande)</button><a href="/presentacion-el-chichonal">▶ Ver presentación final</a></div>
   <nav class="tabs" id="tabs">
    <button data-v="resumen" class="on">Resumen</button>
    <button data-v="planeador">Planeador matricial</button>
@@ -137,6 +159,14 @@ footer{max-width:1180px;margin:0 auto;padding:6px 18px 30px;color:var(--muted);f
 <main>
 <!-- ============ RESUMEN ============ -->
 <section class="view on" id="resumen">
+ <details class="learn" open><summary>Cómo leer este tablero</summary><div class="in">
+  <p>Un <b>CRM</b> (gestión de relaciones con clientes) junta en un solo lugar lo que una empresa necesita para decidir: cuánto vende, cuánto le cuesta, a quién atiende y cómo la encuentran sus clientes.</p>
+  <div class="steps4">
+   <div><b>1 · Dictamen</b>La franja de color dice si el plan del mes conviene: verde = factible con colchón, amarillo = factible pero justo, rojo = no conviene.</div>
+   <div><b>2 · Indicadores</b>Cada tarjeta es un número clave. El texto pequeño explica de dónde sale.</div>
+   <div><b>3 · Planeador</b>Ahí se cambian las órdenes del mes. Todo el tablero se recalcula con álgebra de matrices.</div>
+   <div><b>4 · Redes</b>Métricas reales de Facebook tomadas del panel de Meta durante el proyecto.</div>
+  </div></div></details>
  <div class="dictamen" id="dictamenTop"></div>
  <div class="grid kpis" id="kpiGrid"></div>
  <div class="grid two" style="margin-top:14px">
@@ -156,8 +186,8 @@ footer{max-width:1180px;margin:0 auto;padding:6px 18px 30px;color:var(--muted);f
  </div>
  <div class="grid two" style="margin-top:14px">
   <div class="card" id="cardSocialMini">
-   <h2>Vistas en redes sociales</h2>
-   <p class="sub">Tendencia mensual total (datos de ejemplo, ver pestaña Redes).</p>
+   <h2>Visualizaciones en Facebook</h2>
+   <p class="sub">Cortes de seguimiento del equipo (datos reales, ver pestaña Redes).</p>
    <div class="chart" id="chSocialMini"></div>
   </div>
   <div class="card" id="cardPipeMini">
@@ -170,6 +200,16 @@ footer{max-width:1180px;margin:0 auto;padding:6px 18px 30px;color:var(--muted);f
 
 <!-- ============ PLANEADOR ============ -->
 <section class="view" id="planeador">
+ <details class="learn"><summary>¿Por qué usamos matrices? (explicación paso a paso)</summary><div class="in">
+  <div class="steps4">
+   <div><b>Historia</b>Las matrices surgieron en el siglo XIX (Sylvester y Cayley) para ordenar muchos sistemas de ecuaciones a la vez. En el siglo XX Wassily Leontief las usó para modelar cómo produce y consume una economía entera.</div>
+   <div><b>Concepto</b>Una matriz es una tabla de números. Cada <b>renglón</b> de A guarda “cuánto aporta o consume” una orden de cada paquete. El vector <b>x</b> guarda cuántas órdenes vendemos.</div>
+   <div><b>Ejemplo</b>Renglón de guías = (2, 2, 3). Con x = (4, 5, 2): 2·4 + 2·5 + 3·2 = <b>24 jornadas</b>. Se multiplica posición por posición y se suma: eso es el <b>producto punto</b>.</div>
+   <div><b>Vida real</b>Con una sola operación A·x el negocio sabe a la vez su margen, cuántos guías ocupa y cuántas camionetas debe mandar, sin hacer tres cuentas separadas.</div>
+  </div>
+  <p style="margin-top:10px"><b>Practica:</b> ¿cuántas jornadas de guía usa el plan (3, 6, 2)?</p>
+  <div class="row"><input type="number" id="practIn" style="width:110px" placeholder="tu respuesta"><button class="btn" type="button" id="practBtn">Revisar</button><span id="practOut" style="font-weight:600"></span></div>
+ </div></details>
  <div class="grid two">
   <div class="card" id="cardInputs">
    <h2>Órdenes del mes</h2>
@@ -190,6 +230,7 @@ footer{max-width:1180px;margin:0 auto;padding:6px 18px 30px;color:var(--muted);f
   <h2>Modelo matricial: A · x</h2>
   <p class="sub">El renglón 1 de A son los márgenes por orden; el 2, jornadas de guía por orden; el 3, despachos de transporte por orden. El producto punto de cada renglón con el vector de órdenes x da el resultado.</p>
   <div class="matrix" id="matrixView"></div>
+  <div id="dotRows" style="margin-top:12px"></div>
   <p class="sub" style="margin-top:12px" id="matrixNote"></p>
  </div>
  <div class="card" style="margin-top:14px" id="cardBE">
@@ -201,6 +242,7 @@ footer{max-width:1180px;margin:0 auto;padding:6px 18px 30px;color:var(--muted);f
 
 <!-- ============ RUTAS ============ -->
 <section class="view" id="rutas">
+ <details class="learn"><summary>¿Qué muestra el árbol?</summary><div class="in"><p>Es un <b>diagrama de árbol</b>: de un tronco (la base en Chapultenango) salen ramas (una ruta por paquete) y de cada rama, hojas con lo que esa ruta consume y deja. Sirve para ver de un vistazo qué ruta usa más camionetas y guías, y cuál deja más dinero por cada despacho.</p></div></details>
  <div class="card" id="cardTree">
   <h2>Árbol de rutas de transporte</h2>
   <p class="sub">Desde la base operativa en Chapultenango se despacha cada ruta según el paquete. Las cifras de cada rama se recalculan con el plan del Planeador. Toca un nodo para abrir o cerrar sus ramas.</p>
@@ -222,6 +264,12 @@ footer{max-width:1180px;margin:0 auto;padding:6px 18px 30px;color:var(--muted);f
 
 <!-- ============ COSTOS ============ -->
 <section class="view" id="costos">
+ <details class="learn"><summary>Costos fijos, variables y margen</summary><div class="in"><ul>
+  <li><b>Costo fijo:</b> se paga aunque no llegue ningún turista (nómina, depreciación, indirectos).</li>
+  <li><b>Costo variable:</b> crece con cada persona atendida (alimentos, entradas, transporte por grupo).</li>
+  <li><b>Margen de contribución</b> = precio − costo variable. Es lo que cada venta “aporta” para pagar los costos fijos.</li>
+  <li><b>Sensibilidad:</b> mueve los controles para ver qué pasa si suben los costos o bajan los precios. Si el superávit se vuelve negativo, el plan deja de convenir.</li>
+ </ul></div></details>
  <div class="grid two">
   <div class="card" id="cardCF">
    <h2>Estructura de costos fijos</h2>
@@ -251,25 +299,32 @@ footer{max-width:1180px;margin:0 auto;padding:6px 18px 30px;color:var(--muted);f
 
 <!-- ============ REDES ============ -->
 <section class="view" id="redes">
- <div class="note-demo"><b>Datos de ejemplo.</b> Los documentos del equipo no incluyen métricas de redes sociales. Sustituye estas cifras por las reales (Meta Business Suite para Facebook/Instagram y TikTok Studio) directamente en la tabla de abajo; el tablero se recalcula al instante.</div>
+ <div class="real"><b>Datos reales.</b> Tomados de capturas del panel de Meta (página «Servicios Turísticos Chichonal») y de los registros de seguimiento del equipo durante la implementación, noviembre de 2026.</div>
+ <details class="learn"><summary>¿Qué mide cada indicador?</summary><div class="in"><ul>
+  <li><b>Visualizaciones:</b> cuántas veces se mostró el contenido de la página.</li>
+  <li><b>Interacción:</b> reacciones, comentarios, compartidos y clics. Mide si el contenido interesa, no solo si se vio.</li>
+  <li><b>Seguidores nuevos:</b> personas que decidieron seguir la página en el periodo.</li>
+  <li><b>Conversaciones iniciadas:</b> mensajes privados que abrieron clientes potenciales. Es lo más cercano a una venta.</li>
+  <li><b>Tasa de interacción</b> = interacciones ÷ visualizaciones.</li>
+ </ul></div></details>
  <div class="grid kpis" id="socKpis"></div>
- <div class="card" style="margin-top:14px" id="cardViews">
-  <h2>Vistas mensuales por red</h2>
-  <p class="sub">Alcance de publicaciones y videos.</p>
-  <div class="chart" id="chViews"></div>
-  <div class="legend" id="lgViews"></div>
- </div>
  <div class="grid two" style="margin-top:14px">
-  <div class="card" id="cardFunnel">
-   <h2>Del alcance a la reservación</h2>
-   <p class="sub">Último mes: vistas → interacciones → mensajes de consulta → órdenes confirmadas.</p>
-   <div id="socFunnel"></div>
+  <div class="card" id="cardCuts">
+   <h2>Antes y después: cortes de seguimiento</h2>
+   <p class="sub">Registros del equipo, del primer corte (antes de las estrategias) al último.</p>
+   <div class="chart" id="chCuts"></div>
+   <div class="scroll"><table id="tblCuts"></table></div>
   </div>
-  <div class="card" id="cardSocTbl">
-   <h2>Captura de métricas</h2>
-   <p class="sub">Vistas por mes y red, más consultas y órdenes.</p>
-   <div class="scroll"><table id="tblSoc"></table></div>
+  <div class="card" id="cardP28">
+   <h2>Panel de Meta · últimos 28 días</h2>
+   <p class="sub">Tres consultas sucesivas del panel durante el proyecto.</p>
+   <div class="chart" id="chP28"></div>
+   <div class="scroll"><table id="tblP28"></table></div>
   </div>
+ </div>
+ <div class="card" style="margin-top:14px" id="cardSocNotes">
+  <h2>Lectura de los resultados</h2>
+  <ul id="socNotes" style="margin:6px 0;padding-left:20px"></ul>
  </div>
 </section>
 
@@ -320,7 +375,7 @@ footer{max-width:1180px;margin:0 auto;padding:6px 18px 30px;color:var(--muted);f
  </div>
 </section>
 </main>
-<footer>Fuentes: S8 Plan de Implementación, S9 Bitácora 1 (V0.3) y S10 V1 y Pruebas — Equipo 5, Álgebra Lineal, ITTG 2026. Parámetros de costos y precios: Semana 6 (pendientes de confirmar con el socio). Las secciones de Redes sociales y Clientes usan datos de ejemplo editables.</footer>
+<footer>Fuentes: S8 Plan de Implementación, S9 Bitácora 1 (V0.3) y S10 V1 y Pruebas — Equipo 5, Álgebra Lineal, ITTG 2026. Parámetros de costos y precios: Semana 6 (pendientes de confirmar con el socio). Redes sociales: panel de Meta y registros de seguimiento del equipo (noviembre 2026). La sección Clientes usa prospectos de ejemplo editables.</footer>
 
 <div class="tip" id="tip"></div>
 
@@ -346,16 +401,9 @@ const TESTS=[
 const BUDGET=[["Excel / Google Sheets",0,0],["Computadoras (4, propias)",0,0],["Internet y nube",0,0],["Impresión del manual (6 hojas)",90,0],["Memoria USB",120,0],["Traslado Tuxtla–Chapultenango (2 viajes)",2400,0],["Alimentos (8 comidas)",1200,0]];
 const FAILS=[["F1","Acepta órdenes decimales","Alta",1,"Solo enteros ≥ 0"],["F2","Acepta negativos → «factible» falso","Alta",1,"No permitir negativos"],["F3","Ignora texto sin avisar","Media",2,"Alerta en celdas no numéricas"],["F4","No advierte margen de seguridad de 3.4%","Media",2,"Alerta «AJUSTADO» < 5%"],["F5","Fórmulas sin proteger","Media",3,"Proteger hojas"],["F6","Sin instrucciones en el libro","Baja",3,"Leyenda y manual"]];
 const RISKS=[["Socio no comparte datos reales","Media","Alta"],["Precios o costos desactualizados","Alta","Media"],["Errores de fórmula o captura","Media","Alta"],["Plan factible con poco margen (3.4%)","Alta","Alta"],["Retrasos por clima o carretera","Media","Media"],["Seguridad en el traslado","Baja","Alta"],["Exposición de datos o menores","Baja","Alta"],["El socio no usa Excel","Media","Media"]];
-const MONTHS=["Jun","Jul","Ago","Sep","Oct","Nov"];
-let SOC={ // datos de ejemplo
- fb:[4200,5100,5900,7400,9800,12600],
- ig:[2100,2900,3600,4800,6900,9300],
- tt:[1500,3800,5200,9100,14800,21500],
- inter:[310,420,515,760,1090,1520],
- msgs:[18,24,29,41,57,74],
- ord:[3,4,5,7,9,11]
-};
-const NET=[{k:"fb",n:"Facebook",c:"#3b6fd8"},{k:"ig",n:"Instagram",c:"#c2477a"},{k:"tt",n:"TikTok",c:"#1f2a24"}];
+const CUTS=[{k:"Corte 1",v:1189,i:25,f:3},{k:"Corte 2",v:1248,i:26,f:5},{k:"Corte 3",v:1348,i:27,f:10},{k:"Corte 4",v:1699,i:34,f:13}];
+const P28=[{k:"Consulta 1",v:6647,i:381,f:7,c:null},{k:"Consulta 2",v:6766,i:341,f:8,c:2},{k:"Consulta 3",v:7397,i:414,f:21,c:2}];
+const XTRA={v:2427,i:408,c:11,f:5};const TOPVID=3879;
 let LEADS=[
  {n:"Secundaria técnica (ejemplo)",pk:"A",o:2,s:0},{n:"Bachillerato regional (ejemplo)",pk:"A",o:2,s:1},
  {n:"Agencia de viajes de Tuxtla (ejemplo)",pk:"B",o:3,s:2},{n:"Club de senderismo (ejemplo)",pk:"B",o:2,s:3},
@@ -428,7 +476,7 @@ function lines(host,series,labels,{fmt=f0,h=220}={}){
  const s=svgEl("svg",{viewBox:`0 0 ${W} ${H}`});const mx=Math.max(1,...series.flatMap(sr=>sr.v))*1.1;
  const sx=i=>pl+(W-pl-pr)*i/(labels.length-1),sy=v=>pt+(H-pt-pb)*(1-v/mx);
  for(let k=0;k<=4;k++){const v=mx*k/4,y=sy(v);s.append(svgEl("line",{x1:pl,x2:W-pr,y1:y,y2:y,stroke:css("--line")}));
-  s.append(svgEl("text",{x:pl-6,y:y+4,"text-anchor":"end","font-size":11,fill:css("--muted")},v>=1000?f0(v/1000)+"k":f0(v)));}
+  s.append(svgEl("text",{x:pl-6,y:y+4,"text-anchor":"end","font-size":11,fill:css("--muted")},v>=1000?(v/1000).toLocaleString("es-MX",{maximumFractionDigits:1})+"k":f0(v)));}
  labels.forEach((l,i)=>s.append(svgEl("text",{x:sx(i),y:H-6,"text-anchor":"middle","font-size":11.5,fill:css("--muted")},l)));
  series.forEach(sr=>{const d=sr.v.map((v,i)=>(i?"L":"M")+sx(i)+" "+sy(v)).join(" ");
   s.append(svgEl("path",{d,fill:"none",stroke:sr.c,"stroke-width":2.5,"stroke-linejoin":"round"}));
@@ -436,7 +484,7 @@ function lines(host,series,labels,{fmt=f0,h=220}={}){
   const last=sr.v.length-1;s.append(svgEl("text",{x:sx(last)-6,y:sy(sr.v[last])-9,"text-anchor":"end","font-size":11.5,"font-weight":600,fill:sr.c},fmt(sr.v[last])));});
  host.append(s);}
 
-function vbars(host,rows,{ref=null,refLbl="",fmt=fm,h=230}={}){
+function vbars(host,rows,{ref=null,refLbl="",fmt=fm,h=230,labels=false}={}){
  host.textContent="";const W=Math.max(280,host.clientWidth),H=h,pl=10,pr=10,pt=18,pb=34;
  const s=svgEl("svg",{viewBox:`0 0 ${W} ${H}`});
  const vals=rows.map(r=>r.v).concat(ref!=null?[ref]:[]),mx=Math.max(...vals,1)*1.08,mn=Math.min(0,...vals)*1.15;
@@ -445,6 +493,7 @@ function vbars(host,rows,{ref=null,refLbl="",fmt=fm,h=230}={}){
  rows.forEach((r,i)=>{const x=pl+i*bw+bw*.15,w=bw*.7,y0=sy(0),y1=sy(r.v);
   const rc=svgEl("rect",{x,y:Math.min(y0,y1),width:w,height:Math.max(1.5,Math.abs(y1-y0)),rx:4,fill:r.c});bindTip(rc,`${r.k}: ${fmt(r.v)}${r.extra?" · "+r.extra:""}`,host);s.append(rc);
   s.append(svgEl("text",{x:x+w/2,y:H-18,"text-anchor":"middle","font-size":11.5,fill:css("--ink")},r.k));
+  if(labels)s.append(svgEl("text",{x:x+w/2,y:Math.min(y0,y1)-5,"text-anchor":"middle","font-size":13,"font-weight":700,fill:css("--ink")},fmt(r.v)));
   if(r.sub)s.append(svgEl("text",{x:x+w/2,y:H-5,"text-anchor":"middle","font-size":10,fill:css("--muted")},r.sub));});
  if(ref!=null){const y=sy(ref);s.append(svgEl("line",{x1:pl,x2:W-pr,y1:y,y2:y,stroke:css("--ink"),"stroke-dasharray":"5 4"}));
   s.append(svgEl("text",{x:W-pr,y:y-5,"text-anchor":"end","font-size":11,fill:css("--muted")},refLbl));}
@@ -460,11 +509,10 @@ function table(el,head,rows,numCols=[]){el.textContent="";const th=document.crea
  rows.forEach(r=>{const t=document.createElement("tr");r.forEach((v,i)=>{if(v instanceof Node){const td=document.createElement("td");td.append(v);if(numCols.includes(i))td.className="n";t.append(td);}else cell(t,v,numCols.includes(i)?"n":"");});tb.append(t);});el.append(tb);}
 function pill(txt,cls){const s=document.createElement("span");s.className="pill "+cls;s.textContent=txt;return s;}
 
-function socTot(i){return SOC.fb[i]+SOC.ig[i]+SOC.tt[i];}
 
 function renderResumen(r){
  setDict($("dictamenTop"),r);const g=$("kpiGrid");g.textContent="";
- const L=MONTHS.length-1,vNow=socTot(L),vPrev=socTot(L-1);
+ const c0=CUTS[0],cN=CUTS[CUTS.length-1];
  g.append(
   kpi("Ingresos del mes",fm(r.ing),`${r.ord} órdenes · ${f0(r.pax)} visitantes`,"accent"),
   kpi("Margen de contribución",fm(r.mar),`${fp(r.ing?r.mar/r.ing:0)} de los ingresos`,"accent"),
@@ -474,8 +522,8 @@ function renderResumen(r){
   kpi("Ticket por visitante",fm(r.pax?r.ing/r.pax:0),"Ingreso promedio por persona","lagoon"),
   kpi("Jornadas de guía",`${r.g} / ${LIM.g}`,`${fp(r.g/LIM.g,0)} de la capacidad`,r.g>LIM.g?"lava":"lagoon"),
   kpi("Despachos de transporte",`${r.t} / ${LIM.t}`,`${fp(r.t/LIM.t,0)} de la capacidad`,r.t>LIM.t?"lava":"lagoon"),
-  kpi("Vistas en redes (mes)",f0(vNow),`${vNow>=vPrev?"▲":"▼"} ${fp(Math.abs(vNow/vPrev-1))} vs. mes anterior · ejemplo`,"sulfur"),
-  kpi("Conversión consulta → orden",fp(SOC.ord[L]/SOC.msgs[L]),`${SOC.ord[L]} órdenes de ${SOC.msgs[L]} consultas · ejemplo`,"sulfur")
+  kpi("Visualizaciones (seguimiento)",f0(cN.v),`▲ ${fp(cN.v/c0.v-1,0)} desde ${f0(c0.v)} · Facebook`,"sulfur"),
+  kpi("Seguidores nuevos",String(cN.f),`Antes ${c0.f} · ${f0(cN.f/c0.f)} veces más`,"sulfur")
  );
  hbars($("chMix"),KEYS.map(k=>({k:PK[k].short,v:r.by[k].mar,c:PK[k].c,extra:`${r.by[k].n} órdenes`})),{ref:CF,refLbl:"CF "+fm(CF)});
  const m=$("resMeters");m.textContent="";
@@ -486,7 +534,7 @@ function renderResumen(r){
  const b=best();const rb=evalPlan(b.x);
  $("recTxt").textContent=`Con los precios y costos actuales, la mezcla entera que más margen deja dentro de los límites es A = ${b.x[0]}, B = ${b.x[1]}, C = ${b.x[2]}: margen ${fm(rb.mar)}, superávit ${fm(rb.sup)} (margen de seguridad ${fp(rb.seg)}), ${rb.g} jornadas y ${rb.t} despachos. Es el máximo teórico de capacidad; la demanda real decide si se puede vender.`;
  $("useRec").onclick=()=>{X=b.x.slice();invalid=false;syncInputs();renderAll();};
- lines($("chSocialMini"),[{n:"Total",v:MONTHS.map((_,i)=>socTot(i)),c:css("--lava")}],MONTHS,{h:180});
+ lines($("chSocialMini"),[{n:"Visualizaciones",v:CUTS.map(c=>c.v),c:css("--lava")}],CUTS.map(c=>c.k),{h:180});
  const pm=$("pipeMini");pm.textContent="";const tot=STAGES.map((_,s)=>LEADS.filter(l=>l.s===s).reduce((a,l)=>a+l.o,0));const mxo=Math.max(1,...tot);
  STAGES.forEach((st,s)=>{const w=document.createElement("div");w.style.marginBottom="8px";const top=document.createElement("div");top.className="row";top.style.justifyContent="space-between";
   const a=document.createElement("span");a.textContent=st;const bb=document.createElement("b");bb.textContent=`${tot[s]} órdenes`;top.append(a,bb);
@@ -523,7 +571,12 @@ function renderPlaneador(r){
  const mo=KEYS.map(k=>unit(k).mo);
  mv.append(sym("A ="),mat([mo.map(v=>f0(v)),KEYS.map(k=>PK[k].g),KEYS.map(k=>PK[k].t)],3),sym("x ="),mat(X.map(v=>[v]),1),
   sym("A·x ="),mat([[fm(r.mar)],[r.g],[r.t]],1));
- $("matrixNote").textContent=`Margen = ${f0(mo[0])}·${X[0]} + ${f0(mo[1])}·${X[1]} + ${f0(mo[2])}·${X[2]} = ${fm(r.mar)}. Guías = 2·${X[0]} + 2·${X[1]} + 3·${X[2]} = ${r.g}. Transporte = 2·${X[0]} + 1·${X[1]} + 1·${X[2]} = ${r.t}. El sistema de igualdades de la Semana 6 no tenía solución factible (daba un valor negativo), por eso el modelo trabaja con desigualdades: A·x ≥ CF en margen y ≤ límites en recursos.`;
+ const dr=$("dotRows");dr.textContent="";
+ [["Renglón 1 · Margen",`${f0(mo[0])}·${X[0]} + ${f0(mo[1])}·${X[1]} + ${f0(mo[2])}·${X[2]} = ${fm(r.mar)}`,"≥ CF "+fm(CF)],
+  ["Renglón 2 · Guías",`2·${X[0]} + 2·${X[1]} + 3·${X[2]} = ${r.g}`,"≤ "+LIM.g],
+  ["Renglón 3 · Transporte",`2·${X[0]} + 1·${X[1]} + 1·${X[2]} = ${r.t}`,"≤ "+LIM.t]].forEach(([a,b,c])=>{
+  const d=document.createElement("div");d.className="dotrow";const t=document.createElement("b");t.textContent=a+": ";const sp=document.createElement("span");sp.textContent=b+"   ";const l=document.createElement("span");l.className="hl";l.textContent="condición "+c;d.append(t,sp,l);dr.append(d);});
+ $("matrixNote").textContent=`El sistema de igualdades de la Semana 6 no tenía solución factible (daba un valor negativo), por eso el modelo trabaja con desigualdades: A·x ≥ CF en margen y ≤ límites en recursos.`;
  table($("tblBE"),["Paquete","Margen por orden","Equilibrio exacto","Órdenes enteras","Guías que usaría","¿Cabe en 26 guías?"],
   KEYS.map(k=>{const mo=unit(k).mo,be=CF/mo,n=Math.ceil(be);return[PK[k].n,fm(mo),be.toFixed(2),String(n),String(n*PK[k].g),pill(n*PK[k].g<=LIM.g&&n*PK[k].t<=LIM.t?"Sí":"No",n*PK[k].g<=LIM.g&&n*PK[k].t<=LIM.t?"ok":"bad")];}),[1,2,3,4]);
 }
@@ -573,25 +626,23 @@ function renderCostos(r){
 }
 
 function renderRedes(){
- const L=MONTHS.length-1,tot=MONTHS.map((_,i)=>socTot(i));const g=$("socKpis");g.textContent="";
- const growth=tot[L]/tot[0]-1;const engag=SOC.inter[L]/tot[L];
- g.append(kpi("Vistas del mes",f0(tot[L]),`${tot[L]>=tot[L-1]?"▲":"▼"} ${fp(Math.abs(tot[L]/tot[L-1]-1))} vs. ${MONTHS[L-1]}`,"sulfur"),
-  kpi("Crecimiento en 6 meses",fp(growth,0),`${MONTHS[0]} → ${MONTHS[L]}`,"sulfur"),
-  kpi("Tasa de interacción",fp(engag,2),"Interacciones ÷ vistas","lagoon"),
-  kpi("Consultas por mensaje",f0(SOC.msgs[L]),`Mes de ${MONTHS[L]}`,"lagoon"),
-  kpi("Órdenes desde redes",f0(SOC.ord[L]),`Conversión ${fp(SOC.ord[L]/SOC.msgs[L])}`,"accent"),
-  kpi("Red con más alcance",NET.reduce((a,n)=>SOC[n.k][L]>SOC[a.k][L]?n:a).n,"Último mes","accent"));
- lines($("chViews"),NET.map(n=>({n:n.n,v:SOC[n.k],c:n.k==="tt"?css("--ink"):n.c})),MONTHS);
- const lg=$("lgViews");lg.textContent="";NET.forEach(n=>{const sp=document.createElement("span");const i=document.createElement("i");i.style.background=n.k==="tt"?css("--ink"):n.c;sp.append(i,document.createTextNode(n.n));lg.append(sp);});
- const fn=$("socFunnel");fn.textContent="";const steps=[["Vistas",tot[L]],["Interacciones",SOC.inter[L]],["Consultas",SOC.msgs[L]],["Órdenes",SOC.ord[L]]];
- steps.forEach(([l,v],i)=>{const w=document.createElement("div");w.style.marginBottom="10px";const top=document.createElement("div");top.className="row";top.style.justifyContent="space-between";
-  const a=document.createElement("span");a.textContent=l;const b=document.createElement("b");b.textContent=f0(v)+(i?`  (${fp(v/steps[i-1][1],1)} del paso anterior)`:"");top.append(a,b);
-  const mt=document.createElement("div");mt.className="meter";const ii=document.createElement("i");ii.style.width=Math.max(2,Math.sqrt(v/steps[0][1])*100)+"%";ii.style.background=[css("--sulfur"),css("--lagoon"),css("--forest2"),css("--lava")][i];mt.append(ii);w.append(top,mt);fn.append(w);});
- const small=document.createElement("p");small.className="sub";small.textContent="Barra en escala de raíz cuadrada para que los pasos pequeños sean visibles.";fn.append(small);
- const t=$("tblSoc");t.textContent="";const th=document.createElement("thead"),hr=document.createElement("tr");["Mes","Facebook","Instagram","TikTok","Interacc.","Consultas","Órdenes"].forEach((h,i)=>cell(hr,h,i?"n":"","th"));th.append(hr);t.append(th);
- const tb=document.createElement("tbody");MONTHS.forEach((m,i)=>{const tr=document.createElement("tr");cell(tr,m);
-  ["fb","ig","tt","inter","msgs","ord"].forEach(k=>{const td=document.createElement("td");td.className="n";const inp=document.createElement("input");inp.type="number";inp.min=0;inp.step=1;inp.value=SOC[k][i];inp.style.minWidth="74px";inp.style.padding="5px 6px";
-   inp.addEventListener("change",()=>{const v=parseInt(inp.value,10);if(isNaN(v)||v<0){inp.classList.add("err");return;}inp.classList.remove("err");SOC[k][i]=v;renderRedes();renderResumen(evalPlan(X));});td.append(inp);tr.append(td);});tb.append(tr);});t.append(tb);
+ const c0=CUTS[0],cN=CUTS[CUTS.length-1],p0=P28[0],pN=P28[P28.length-1];const g=$("socKpis");g.textContent="";
+ g.append(kpi("Visualizaciones",f0(c0.v)+" → "+f0(cN.v),`▲ ${fp(cN.v/c0.v-1,0)} entre cortes`,"sulfur"),
+  kpi("Interacciones",c0.i+" → "+cN.i,`▲ ${fp(cN.i/c0.i-1,0)} entre cortes`,"sulfur"),
+  kpi("Seguidores nuevos",c0.f+" → "+cN.f,`▲ ${fp(cN.f/c0.f-1,0)} entre cortes`,"accent"),
+  kpi("Conversaciones iniciadas",String(XTRA.c),`Corte con ${f0(XTRA.v)} visualizaciones y ${XTRA.i} interacciones`,"accent"),
+  kpi("Alcance 28 días",f0(pN.v),`▲ ${fp(pN.v/p0.v-1)} entre la 1.ª y 3.ª consulta`,"lagoon"),
+  kpi("Video más visto",f0(TOPVID),"Video sobre el volcán Chichonal","lagoon"));
+ lines($("chCuts"),[{n:"Visualizaciones",v:CUTS.map(c=>c.v),c:css("--lava")}],CUTS.map(c=>c.k),{h:200});
+ table($("tblCuts"),["Corte","Visualiz.","Interacc.","Seg. nuevos","Tasa interacción"],CUTS.map(c=>[c.k,f0(c.v),String(c.i),String(c.f),fp(c.i/c.v,2)]),[1,2,3,4]);
+ vbars($("chP28"),P28.map((p,i)=>({k:p.k.replace("Consulta ","C"),v:p.f,c:[css("--muted"),css("--lagoon"),css("--forest2")][i],extra:"seguidores nuevos",sub:"seguidores"})),{fmt:f0,h:190,labels:true});
+ table($("tblP28"),["Consulta","Visualiz.","Interacc.","Seg. nuevos","Conversac."],P28.map(p=>[p.k,f0(p.v),String(p.i),String(p.f),p.c==null?"—":String(p.c)]),[1,2,3,4]);
+ const ul=$("socNotes");ul.textContent="";
+ [`Entre el primer y el último corte, las visualizaciones crecieron ${fp(cN.v/c0.v-1,0)} y los seguidores nuevos pasaron de ${c0.f} a ${cN.f}.`,
+  `En el panel de 28 días los seguidores nuevos se triplicaron (${p0.f} → ${pN.f}) mientras el alcance se mantuvo arriba de 6,600.`,
+  `Las conversaciones iniciadas (${XTRA.c} en el mejor corte) son la señal más cercana a una reservación: es lo que conviene seguir midiendo.`,
+  "Límite: el panel de Meta no reporta ventas. El aumento de actividad no prueba por sí solo más clientes; falta registrar cuántos mensajes terminan en una orden."
+ ].forEach(t=>{const li=document.createElement("li");li.textContent=t;li.style.marginBottom="6px";ul.append(li);});
 }
 
 function renderClientes(){
@@ -643,6 +694,10 @@ $("pAdj").addEventListener("input",e=>{pAdj=+e.target.value;renderAll();});
 $("cAdj").addEventListener("input",e=>{cAdj=+e.target.value;renderAll();});
 $("resetAdj").onclick=()=>{pAdj=0;cAdj=0;$("pAdj").value=0;$("cAdj").value=0;renderAll();};
 let rt;window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(renderAll,150);});
+$("practBtn").onclick=()=>{const v=parseInt($("practIn").value,10),o=$("practOut");
+ if(v===24){o.textContent="✔ Correcto: 2·3 + 2·6 + 3·2 = 24";o.style.color=css("--ok");}else{o.textContent="✘ Pista: multiplica (2, 2, 3) por (3, 6, 2) posición por posición y suma.";o.style.color=css("--bad");}};
+$("bigBtn").onclick=()=>{document.body.classList.toggle("big");try{localStorage.setItem("crmBig",document.body.classList.contains("big")?"1":"0");}catch(e){}renderAll();};
+try{if(localStorage.getItem("crmBig")==="1")document.body.classList.add("big");}catch(e){}
 buildInputs();show(location.hash.slice(1));
 </script>
 </body>
