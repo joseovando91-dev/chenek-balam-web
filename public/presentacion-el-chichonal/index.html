@@ -115,6 +115,23 @@ h2{font-size:64px;color:var(--forest);margin-bottom:14px}
 .crow .ops b{color:var(--ink);background:#e8e1d2;border-radius:6px;padding:0 6px}
 .crow .res{font-size:40px;font-weight:800;text-align:right}
 .crow .ok{font-size:22px;font-weight:700;color:#1d5b37;background:#dff1e5;border-radius:99px;padding:6px 14px;text-align:center}
+.logo-badge{position:absolute;right:70px;top:56px;width:190px;height:190px;border-radius:50%;background:#fffaea;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 8px rgba(232,176,74,.35),0 18px 40px rgba(0,0,0,.35);z-index:2}
+.logo-badge img{width:165px}
+.cert{background:#fffdf8;border:2px solid var(--line);border-radius:20px;padding:14px;display:grid;grid-template-columns:260px 1fr;gap:18px;align-items:center;box-shadow:0 12px 28px rgba(0,0,0,.12)}
+.cert img{width:260px;border-radius:10px;border:1px solid var(--line)}
+.cert b{display:block;font-size:23px;line-height:1.2}.cert span{font-size:19px;color:var(--muted);line-height:1.35;display:block;margin-top:6px}
+.dist{grid-column:1/3;border-radius:20px;background:linear-gradient(135deg,#173a2c,#2a5a45);color:#fff;position:relative;display:flex;align-items:center;justify-content:space-between;padding:26px 40px;gap:20px}
+.dist .pl{text-align:center;width:250px}.dist .pl div{font-size:58px}.dist .pl b{display:block;font-size:26px}.dist .pl span{font-size:18px;color:#bcd6c8}
+.dist .mid{flex:1;display:flex;flex-direction:column;align-items:center;gap:10px}
+.dist .chips{display:flex;gap:10px}.dist .chips span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:7px 16px;font-size:19px;font-weight:700}
+.dist .line{width:100%;height:4px;background:repeating-linear-gradient(90deg,var(--sulfur) 0 16px,transparent 16px 28px);border-radius:4px}
+.dist .lbl{position:absolute;left:18px;bottom:10px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#9fbfae}
+.rec{background:rgba(255,253,244,.96);border-radius:26px;padding:34px 36px;border-top:10px solid var(--sulfur);color:var(--ink)}
+.rec .ic{font-size:70px;line-height:1}.rec h3{font-size:44px;margin:12px 0 10px;font-family:Fraunces,Georgia,serif}
+.rec ul{padding-left:24px;font-size:25px;line-height:1.45;color:var(--muted)}.rec li b{color:var(--ink)}
+.vbox{display:grid;grid-template-columns:1.55fr 1fr;gap:38px;align-items:center;margin-top:26px}
+.vbox video{width:100%;border-radius:18px;background:#000;box-shadow:0 22px 50px rgba(0,0,0,.45);border:4px solid rgba(255,255,255,.85);display:block}
+.vlink{display:inline-block;margin-top:16px;background:var(--lava);color:#fff;text-decoration:none;font-weight:800;font-size:24px;border-radius:99px;padding:12px 24px}
 /* controles */
 #hud{position:fixed;right:12px;top:14px;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:99px;background:rgba(0,0,0,.6);color:#fff;font-size:14px;opacity:0;transition:opacity .3s;z-index:20}
 body:hover #hud,#hud.show{opacity:1}
@@ -132,13 +149,14 @@ body:hover #hud,#hud.show{opacity:1}
 <div id="prog"></div>
 <div id="viewport"><div id="deck">
 <!-- 1 PORTADA -->
-<section class="slide dark" data-notes="DANIELA · Buenas tardes. Somos el Equipo 5 de Álgebra Lineal. Nuestro proyecto social fue con Servicios Turísticos El Chichonal, una agencia ecoturística de Chapultenango, Chiapas. Les vamos a contar cómo la ayudamos a organizarse y a crecer en internet, y cómo usamos matrices para analizar su negocio.">
+<section class="slide dark" data-notes="DANIELA · Buenas tardes. Somos el Equipo 5 de Álgebra Lineal. Nuestro proyecto social fue con Servicios Ecoturísticos El Chichonal, una agencia ecoturística de Chapultenango, Chiapas. Les vamos a contar cómo la ayudamos a organizarse y a crecer en internet, y cómo usamos matrices para analizar su negocio.">
  <div class="bgimg" style="background-image:url(/presentacion-el-chichonal/img/grupo-crater.jpg);background-position:70% center"></div>
  <div class="shade"></div>
+ <div class="logo-badge"><img src="/presentacion-el-chichonal/img/logo.png" alt="Logo de Servicios Ecoturísticos El Chichonal"></div>
  <div class="pad" style="display:flex;flex-direction:column;justify-content:center">
   <div class="kicker" style="color:var(--sulfur)">Proyecto social · Aprendizaje-Servicio</div>
   <h1 style="font-size:84px;max-width:900px;color:#fff">Digitalización y marketing digital para una agencia ecoturística</h1>
-  <p class="lead" style="margin-top:26px;max-width:820px;color:#e2eee7">Socio: <b>Servicios Turísticos El Chichonal</b> · Chapultenango, Chiapas</p>
+  <p class="lead" style="margin-top:26px;max-width:820px;color:#e2eee7">Socio: <b>Servicios Ecoturísticos El Chichonal</b> · Chapultenango, Chiapas</p>
   <div style="margin-top:44px;font-size:24px;line-height:1.6;color:#cfe0d6;max-width:820px">
    <b style="color:#fff">Equipo 5:</b> Ovando Pérez Cristian Alfredo · Morales de los Santos Itzury Yosselin · Domínguez Ramos Daniela Montserrat · Cruz Aguilar Miguel Ángel
   </div>
@@ -147,9 +165,10 @@ body:hover #hud,#hud.show{opacity:1}
 </section>
 
 <!-- 2 INICIO Y DIAGNÓSTICO -->
-<section class="slide" data-notes="MIGUEL ÁNGEL · Este es el cráter del Chichonal: su erupción de 1982 formó esta laguna, y hoy la agencia ofrece recorridos aquí. Cuando la contactamos encontramos cuatro problemas. Los encargados tenían poca experiencia con la tecnología. Sus redes estaban desatendidas: publicar y responder mensajes era difícil. No tenían sus números en un solo lugar: costos, guías y transporte estaban dispersos. Y nosotros teníamos un reto propio: la distancia entre Tuxtla y Chapultenango, que resolvimos con Zoom, WhatsApp y llamadas.">
+<section class="slide" data-notes="MIGUEL ÁNGEL · Este es el cráter del Chichonal: su erupción de 1982 formó esta laguna, y hoy la agencia ofrece recorridos aquí. Es una empresa formal: está inscrita en el Registro Nacional de Turismo de la SECTUR, aquí está su certificado. Cuando la contactamos encontramos cuatro problemas. Los encargados tenían poca experiencia con la tecnología. Sus redes estaban desatendidas: publicar y responder mensajes era difícil. No tenían sus números en un solo lugar: costos, guías y transporte estaban dispersos. Y nosotros teníamos un reto propio: la distancia entre Tuxtla y Chapultenango, que resolvimos con Zoom, WhatsApp y llamadas.">
  <div class="pad"><div class="split" style="grid-template-columns:0.85fr 1.15fr;gap:54px">
-  <div class="photo" style="height:740px;background-image:url(/presentacion-el-chichonal/img/laguna.jpg);background-position:center 60%"></div>
+  <div style="display:flex;flex-direction:column;gap:20px"><div class="photo" style="height:470px;background-image:url(/presentacion-el-chichonal/img/laguna.jpg);background-position:center 60%"></div>
+   <div class="cert"><img src="/presentacion-el-chichonal/img/cert.jpg" alt="Certificado del Registro Nacional de Turismo de la agencia"><div><div class="real-badge" style="font-size:16px;padding:5px 12px">✔ Empresa registrada</div><b style="margin-top:10px">Registro Nacional de Turismo · SECTUR</b><span>Servicios Ecoturísticos El Chichonal S.A. de C.V., agencia integradora de servicios</span></div></div></div>
   <div>
    <div class="kicker">Socio y problema · diagnóstico</div>
    <h2 style="font-size:60px">Un gran destino con poca presencia digital</h2>
@@ -218,52 +237,53 @@ body:hover #hud,#hud.show{opacity:1}
  <div class="foot"><span>Bitácoras semanales del Equipo 5</span><span>5</span></div>
 </section>
 
-<!-- 6 MATRIZ SIMPLE -->
-<section class="slide" data-notes="ALFREDO · Ahora les explico cómo usamos el álgebra lineal. Con los datos reales del socio hicimos esta tabla: cada columna es un paquete, el escolar, el de ecoturismo y el científico, y cada renglón es algo que deja o que usa cada grupo. Por ejemplo, un grupo escolar deja 8,750 pesos de ganancia, necesita 2 guías y 2 camionetas. Esa tabla de 3 por 3 es nuestra matriz A. Y el vector x son los grupos que vendemos al mes: 4, 5 y 2. El socio tiene tres límites: pagar 128,108 pesos de gastos fijos, y no pasarse de 26 guías ni de 16 camionetas.">
+<!-- 6 MATRIZ DE VISTAS -->
+<section class="slide" data-notes="ALFREDO · Ahora les explico cómo usamos el álgebra lineal con los datos reales de la página de Facebook del socio. Tomamos tres indicadores: visualizaciones, interacciones y seguidores nuevos. Cada indicador es un renglón, y tenemos dos columnas: antes y después. Las visualizaciones pasaron de 1,189 a 1,699, las interacciones de 25 a 34 y los seguidores nuevos de 3 a 13. Esa tabla de 3 renglones por 2 columnas es nuestra matriz M. Y para saber cuánto creció cada indicador usamos un vector muy sencillo: menos 1 y 1.">
  <div class="pad">
   <div class="kicker">Álgebra lineal · nuestra matriz</div>
-  <h2>El negocio cabe en una tabla de 3 × 3</h2>
-  <p class="lead" style="font-size:28px">Cada <b>columna</b> es un paquete y cada <b>renglón</b> es algo que deja o que usa <b>cada grupo</b> que se vende.</p>
-  <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:46px;margin-top:30px;align-items:center">
+  <h2>Los datos de la página en una matriz de 3 × 2</h2>
+  <p class="lead" style="font-size:28px">Cada <b>renglón</b> es un indicador de Facebook y cada <b>columna</b> es un momento: <b>antes</b> y <b>después</b> de nuestro trabajo.</p>
+  <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:50px;margin-top:30px;align-items:center">
    <table class="dt big">
-    <tr><th>Por cada grupo</th><th>A · Escolar</th><th>B · Ecoturismo</th><th>C · Científica</th></tr>
-    <tr class="r1"><td>💰 Ganancia</td><td>$8,750</td><td>$12,000</td><td>$18,750</td></tr>
-    <tr class="r2"><td>🧭 Guías</td><td>2</td><td>2</td><td>3</td></tr>
-    <tr class="r3"><td>🚐 Camionetas</td><td>2</td><td>1</td><td>1</td></tr>
+    <tr><th>Indicador</th><th>Antes</th><th>Después</th></tr>
+    <tr class="r1"><td>👁️ Visualizaciones</td><td>1,189</td><td>1,699</td></tr>
+    <tr class="r2"><td>💬 Interacciones</td><td>25</td><td>34</td></tr>
+    <tr class="r3"><td>👥 Seguidores nuevos</td><td>3</td><td>13</td></tr>
    </table>
    <div>
-    <div class="mx" style="margin-top:0;font-size:36px"><span>A =</span>
-     <div class="mat" style="grid-template-columns:repeat(3,auto)"><span class="c1">8,750</span><span class="c1">12,000</span><span class="c1">18,750</span><span class="c2">2</span><span class="c2">2</span><span class="c2">3</span><span class="c3">2</span><span class="c3">1</span><span class="c3">1</span></div>
+    <div class="mx" style="margin-top:0;font-size:38px"><span>M =</span>
+     <div class="mat" style="grid-template-columns:repeat(2,auto)"><span class="c1">1,189</span><span class="c1">1,699</span><span class="c2">25</span><span class="c2">34</span><span class="c3">3</span><span class="c3">13</span></div>
+     <span style="font-family:Outfit,sans-serif;font-size:22px;color:var(--muted);line-height:1.4">3 renglones<br>× 2 columnas</span>
     </div>
-    <div class="mx" style="font-size:36px;margin-top:26px"><span>x =</span><div class="mat"><span>4</span><span>5</span><span>2</span></div><span style="font-family:Outfit,sans-serif;font-size:24px;color:var(--muted);line-height:1.4">grupos que<br>vendemos al mes</span></div>
+    <div class="mx" style="font-size:38px;margin-top:26px"><span>v =</span><div class="mat"><span>−1</span><span>1</span></div><span style="font-family:Outfit,sans-serif;font-size:22px;color:var(--muted);line-height:1.4"><b style="color:var(--lava)">−1</b> resta el antes<br><b style="color:var(--forest2)">+1</b> suma el después</span></div>
    </div>
   </div>
-  <div class="limits"><span>Límites del socio al mes:</span><b class="c1">$128,108 de gastos fijos</b><b class="c2">26 guías</b><b class="c3">16 camionetas</b></div>
+  <div class="limits"><span>Pregunta:</span><b>¿cuánto creció cada indicador?</b><span>→ una sola multiplicación: <b style="background:#fde9a8;border-color:#e8b04a">M · v</b></span></div>
  </div>
- <div class="foot"><span>Datos reales del socio: precios, costos, guías y transporte</span><span>6</span></div>
+ <div class="foot"><span>Datos reales: panel profesional de Facebook del socio</span><span>6</span></div>
 </section>
 
 <!-- 7 MULTIPLICAR -->
-<section class="slide" data-notes="ALFREDO · Multiplicar la matriz por el vector es muy sencillo: cada renglón se multiplica por los grupos y se suma. Ganancia: 8,750 por 4, más 12,000 por 5, más 18,750 por 2, da 132,500 pesos, y alcanza para los 128,108 de gastos. Guías: 24 de 26. Camionetas: 15 de 16. Con una sola operación respondemos tres preguntas. El plan sí conviene, sobran 4,392 pesos, aunque es poco margen. Al principio lo intentamos con ecuaciones exactas y salían menos 31 grupos, algo imposible; por eso usamos mayor o igual y menor o igual.">
+<section class="slide" data-notes="ALFREDO · Multiplicar la matriz por el vector es muy fácil: cada renglón se multiplica por menos 1 y 1, y se suma. Visualizaciones: 1,189 por menos 1, más 1,699 por 1, da 510; crecieron 43 por ciento, porque 510 entre 1,189 es 0.43. Interacciones: menos 25 más 34 da 9, un 36 por ciento más. Seguidores nuevos: menos 3 más 13 da 10; pasaron de 3 a 13, 4.3 veces más. Con una sola operación obtenemos el crecimiento de los tres indicadores. Además, en la Semana 6 modelamos los paquetes del socio con una matriz de 3 por 3; ese modelo es el que calcula el CRM.">
  <div class="pad">
-  <div class="kicker">Álgebra lineal · A · x</div>
-  <h2>Multiplicar la matriz: renglón por grupos</h2>
-  <p class="lead" style="font-size:27px">Cada renglón se multiplica por los grupos vendidos (4, 5, 2) y se suma. <b>Una sola operación responde tres preguntas.</b></p>
+  <div class="kicker">Álgebra lineal · M · v</div>
+  <h2>Multiplicar: renglón por (−1, 1)</h2>
+  <p class="lead" style="font-size:27px">Cada renglón se multiplica por <b>−1</b> y <b>1</b> y se suma. <b>Una sola operación da el crecimiento de los tres indicadores.</b></p>
   <div class="calc">
-   <div class="crow"><span class="q">💰 ¿Cuánto ganamos?</span><span class="ops">8,750×<b>4</b> + 12,000×<b>5</b> + 18,750×<b>2</b></span><span class="res c1">$132,500</span><span class="ok">✔ cubre $128,108</span></div>
-   <div class="crow"><span class="q">🧭 ¿Cuántos guías?</span><span class="ops">2×<b>4</b> + 2×<b>5</b> + 3×<b>2</b></span><span class="res c2">24</span><span class="ok">✔ de 26</span></div>
-   <div class="crow"><span class="q">🚐 ¿Cuántas camionetas?</span><span class="ops">2×<b>4</b> + 1×<b>5</b> + 1×<b>2</b></span><span class="res c3">15</span><span class="ok">✔ de 16</span></div>
+   <div class="crow"><span class="q">👁️ Visualizaciones</span><span class="ops">1,189×<b>(−1)</b> + 1,699×<b>1</b></span><span class="res c1">+510</span><span class="ok">↑ 43 %</span></div>
+   <div class="crow"><span class="q">💬 Interacciones</span><span class="ops">25×<b>(−1)</b> + 34×<b>1</b></span><span class="res c2">+9</span><span class="ok">↑ 36 %</span></div>
+   <div class="crow"><span class="q">👥 Seguidores nuevos</span><span class="ops">3×<b>(−1)</b> + 13×<b>1</b></span><span class="res c3">+10</span><span class="ok">× 4.3</span></div>
   </div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:26px">
-   <div class="card moss" style="padding:22px 26px"><h3 style="font-size:28px">Resultado: el plan sí conviene</h3><p style="font-size:23px">Sobran <b style="color:var(--ink)">$4,392</b> después de pagar todo. Es poco: si el precio baja 5 %, ya hay pérdida.</p></div>
-   <div class="card sulfur" style="padding:22px 26px"><h3 style="font-size:28px">Lo que aprendimos</h3><p style="font-size:23px">Con igualdades exactas el resultado salía <b style="color:var(--ink)">−31 grupos</b>. Por eso usamos <b style="color:var(--ink)">≥ y ≤</b>: cubrir gastos sin pasarse de los límites.</p></div>
+   <div class="card moss" style="padding:22px 26px"><h3 style="font-size:28px">Resultado: M · v = (510, 9, 10)</h3><p style="font-size:23px">La página creció en los tres indicadores. Porcentaje = <b style="color:var(--ink)">crecimiento ÷ antes</b> (510 ÷ 1,189 = 0.43).</p></div>
+   <div class="card sulfur" style="padding:22px 26px"><h3 style="font-size:28px">También en el negocio</h3><p style="font-size:23px">En la Semana 6 modelamos los paquetes con una <b style="color:var(--ink)">matriz de 3 × 3</b> (ganancia, guías, camionetas). Ese modelo lo calcula el CRM.</p></div>
   </div>
  </div>
- <div class="foot"><span>Esta multiplicación es el motor del CRM</span><span>7</span></div>
+ <div class="foot"><span>Matriz de vistas: datos de la Semana 13</span><span>7</span></div>
 </section>
 
 <!-- 8 PRODUCTO: CRM -->
-<section class="slide" data-notes="ALFREDO · Esa multiplicación la convertimos en el CRM El Chichonal, un tablero donde la agencia ve sus indicadores: ingresos, gastos, ganancia, guías, camionetas, rutas y redes. Cuando cambian los grupos del mes, el CRM vuelve a multiplicar la matriz y dice si el plan conviene, está justo o no conviene. Con el plan base: 302 mil pesos de ingresos y 230 visitantes. Pueden escanear el código QR para abrirlo ahora mismo.">
+<section class="slide" data-notes="ALFREDO · Toda esta información la juntamos en el CRM El Chichonal, un tablero donde la agencia ve sus indicadores: ingresos, gastos, ganancia, guías, camionetas, rutas y redes. Usa la matriz de paquetes de la Semana 6: cuando cambian los grupos del mes, el CRM multiplica la matriz y dice si el plan conviene, está justo o no conviene. Con el plan base: 302 mil pesos de ingresos y 230 visitantes. Pueden escanear el código QR para abrirlo ahora mismo.">
  <div class="pad"><div class="split" style="grid-template-columns:1.15fr 1fr;gap:50px">
   <div><img src="/presentacion-el-chichonal/img/crm.jpg" alt="Tablero CRM El Chichonal" style="width:100%;border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.2);border:6px solid #fff"></div>
   <div>
@@ -281,7 +301,7 @@ body:hover #hud,#hud.show{opacity:1}
    <div class="qrrow"><div class="qr"><img src="/presentacion-el-chichonal/img/qr-crm.png" alt="Código QR: Escanea y abre el CRM" style="width:160px;height:160px"><span>Escanea y abre el CRM</span></div><p>chenek-balam-web.vercel.app<br><b>/crm-el-chichonal</b><br><span>Funciona en celular y computadora</span></p></div>
   </div>
  </div></div>
- <div class="foot"><span>Diseño y desarrollo · producto</span><span>8</span></div>
+ <div class="foot"><span>Diseño y desarrollo · el CRM usa la matriz de paquetes 3 × 3</span><span>8</span></div>
 </section>
 
 <!-- 9 APP -->
@@ -306,7 +326,7 @@ body:hover #hud,#hud.show{opacity:1}
 </section>
 
 <!-- 10 ASESORÍAS REALES -->
-<section class="slide" data-notes="MIGUEL ÁNGEL · Las asesorías fueron reales. Por la distancia, nos reunimos por Zoom con los encargados para capacitarlos en el CRM, la app y el plan de contenidos; aquí están las capturas de esas sesiones. Por WhatsApp y llamadas dimos seguimiento y nos compartieron los datos de su negocio. Además apoyamos la administración de Facebook, abrimos su cuenta de TikTok y les enseñamos a hacer fotos, videos y publicaciones en los mejores horarios. Estas fotos son de sus recorridos reales.">
+<section class="slide" data-notes="MIGUEL ÁNGEL · Las asesorías fueron reales. Por la distancia, nos reunimos por Zoom con los encargados para capacitarlos en el CRM, la app y el plan de contenidos. Por WhatsApp y llamadas dimos seguimiento y nos compartieron los datos de su negocio. Además apoyamos la administración de Facebook, abrimos su cuenta de TikTok y les enseñamos a hacer fotos, videos y publicaciones en los mejores horarios. Estas fotos son de sus recorridos reales.">
  <div class="pad">
   <div class="kicker">Implementación · asesorías reales con el socio</div>
   <h2>Asesorías reales, a distancia y en campo</h2>
@@ -321,14 +341,18 @@ body:hover #hud,#hud.show{opacity:1}
     </ul>
    </div>
    <div class="evgrid">
-    <div class="slot" data-slot="zoom1"><div>📷</div><b>Captura de Zoom · sesión 1</b><span>Capacitación con el encargado</span></div>
-    <div class="slot" data-slot="zoom2"><div>📷</div><b>Captura de Zoom · sesión 2</b><span>Revisión del CRM y la app</span></div>
-    <div class="photo" style="background-image:url(/presentacion-el-chichonal/img/grupo-bandera.jpg)"></div>
-    <div class="photo" style="background-image:url(/presentacion-el-chichonal/img/mirador.jpg)"></div>
+    <div class="dist">
+     <div class="pl"><div>🎓</div><b>Equipo 5</b><span>Tuxtla Gutiérrez</span></div>
+     <div class="mid"><div class="chips"><span>💻 Zoom</span><span>💬 WhatsApp</span><span>📞 Llamadas</span></div><div class="line"></div><div style="font-size:19px;color:#e2eee7">capacitación · seguimiento · datos del negocio</div></div>
+     <div class="pl"><div>🌋</div><b>Encargados</b><span>Chapultenango</span></div>
+     <div class="lbl">Ilustración del trabajo a distancia</div>
+    </div>
+    <div class="photo" style="background-image:url(/presentacion-el-chichonal/img/van.jpg)"></div>
+    <div class="photo" style="background-image:url(/presentacion-el-chichonal/img/niebla_grupo.jpg)"></div>
    </div>
   </div>
  </div>
- <div class="foot"><span>Evidencias: capturas de las sesiones y fotos de recorridos compartidas por la agencia</span><span>10</span></div>
+ <div class="foot"><span>Fotos de recorridos compartidas por la agencia</span><span>10</span></div>
 </section>
 
 <!-- 11 RESULTADOS -->
@@ -348,7 +372,7 @@ body:hover #hud,#hud.show{opacity:1}
     </div>
     <div class="card" style="padding:16px 20px;display:flex;gap:18px;align-items:center">
      <img src="/presentacion-el-chichonal/img/meta-1.jpg" alt="Captura del panel de Meta, primera consulta" class="thumb"><img src="/presentacion-el-chichonal/img/meta-3.jpg" alt="Captura del panel de Meta, tercera consulta" class="thumb">
-     <div><div class="real-badge" style="font-size:17px">✔ Capturas reales del panel</div><p style="font-size:20px;margin-top:8px">28 días: <b style="color:var(--ink)">6,647 → 7,397</b> visualizaciones y <b style="color:var(--ink)">7 → 21</b> seguidores. Otro corte: <b style="color:var(--ink)">11</b> conversaciones.</p></div>
+     <div><div class="real-badge" style="font-size:17px">✔ Capturas reales del panel</div><p style="font-size:20px;margin-top:8px">28 días: <b style="color:var(--ink)">6,647 → 7,397</b> visualizaciones y <b style="color:var(--ink)">7 → 21</b> seguidores.</p></div>
     </div>
    </div>
   </div>
@@ -376,20 +400,40 @@ body:hover #hud,#hud.show{opacity:1}
  <div class="foot"><span>Retroalimentación del socio (opinión, distinta del impacto medido)</span><span>12</span></div>
 </section>
 
-<!-- 13 VIDEO -->
-<section class="slide dark" data-notes="DANIELA · Ahora les mostramos nuestro video: la bitácora del proyecto contada por nosotros, con entrevistas y evidencias. [Reproducir el video completo.]">
- <div class="bgimg" style="background-image:url(/presentacion-el-chichonal/img/grupo-bandera.jpg);opacity:.25"></div>
- <div class="pad" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">
-  <div class="kicker" style="color:var(--sulfur)">Video final</div>
-  <h1 style="font-size:82px;color:#fff">Nuestra bitácora en video</h1>
-  <div class="play">▶</div>
-  <div class="stages"><span>1 · Diagnóstico</span><span>2 · Desarrollo</span><span>3 · Implementación</span><span>4 · Resultados</span></div>
-  <p class="lead" style="margin-top:24px;color:#cfe0d6">Entrevistas, evidencias y datos de 13 semanas · 4 a 5 minutos</p>
+<!-- 13 RECOMENDACIÓN -->
+<section class="slide dark" data-notes="MIGUEL ÁNGEL · Además le dejamos al socio dos recomendaciones. Primero, usar drones: sirven para vigilar el volcán y para grabar tomas aéreas de los recorridos, que son el mejor contenido para sus redes. Segundo, teléfonos satelitales: en el cráter y en el camino no hay señal de celular, y en una emergencia los guías necesitan comunicarse. Así el crecimiento en internet va de la mano con la seguridad de los turistas.">
+ <div class="bgimg" style="background-image:url(/presentacion-el-chichonal/img/grupo-crater.jpg);opacity:.2"></div>
+ <div class="pad">
+  <div class="kicker" style="color:var(--sulfur)">Recomendación al socio</div>
+  <h2>Dos inversiones para crecer con seguridad</h2>
+  <div class="cards c2" style="margin-top:40px;gap:36px">
+   <div class="rec"><div class="ic">🚁</div><h3>Drones</h3><ul><li><b>Vigilar el volcán</b> y revisar las rutas antes de cada recorrido</li><li>Grabar <b>tomas aéreas</b> del cráter y la laguna para Facebook y TikTok</li></ul></div>
+   <div class="rec" style="border-top-color:var(--lagoon2)"><div class="ic">🛰️</div><h3>Teléfonos satelitales</h3><ul><li>Comunicación en <b>emergencias</b> donde no llega la señal de celular</li><li>Más <b>seguridad</b> para turistas y guías en el cráter</li></ul></div>
+  </div>
  </div>
- <div class="foot"><span>Reproducir el video en este momento</span><span>13</span></div>
+ <div class="foot"><span>Propuesta del Equipo 5</span><span>13</span></div>
 </section>
 
-<!-- 14 CONCLUSIONES Y CIERRE -->
+<!-- 14 VIDEO -->
+<section class="slide dark" data-notes="DANIELA · Ahora les mostramos nuestro video: la bitácora del proyecto contada por nosotros, con nuestras voces, evidencias y los datos reales. Dura 3 minutos y medio. [Dar clic en reproducir; el botón de pantalla completa está en la esquina del video.]">
+ <div class="bgimg" style="background-image:url(/presentacion-el-chichonal/img/grupo-bandera.jpg);opacity:.16"></div>
+ <div class="pad">
+  <div class="kicker" style="color:var(--sulfur)">Video final</div>
+  <h2 style="font-size:60px">Nuestra bitácora en video</h2>
+  <div class="vbox">
+   <video class="noclick" controls preload="metadata" playsinline poster="/presentacion-el-chichonal/img/video-poster.jpg"><source src="/presentacion-el-chichonal/video/el-chichonal-video-final.mp4" type="video/mp4"></video>
+   <div>
+    <div class="stages" style="flex-wrap:wrap;justify-content:flex-start"><span>1 · Diagnóstico</span><span>2 · Desarrollo</span><span>3 · Implementación</span><span>4 · Resultados</span></div>
+    <p class="lead" style="margin-top:20px;font-size:25px;color:#cfe0d6">Nuestras voces, evidencias y datos de 13 semanas · <b>3:33 min</b></p>
+    <div class="qrrow"><div class="qr"><img src="/presentacion-el-chichonal/img/qr-video.png" alt="Código QR: ver el video" style="width:150px;height:150px"><span>Ver en el celular</span></div>
+     <p style="color:#cfe0d6">Escanea para verlo<br>o descárgalo:<br><a class="vlink noclick" href="/presentacion-el-chichonal/video/el-chichonal-video-final.mp4" target="_blank" rel="noopener">▶ Abrir el video</a></p></div>
+   </div>
+  </div>
+ </div>
+ <div class="foot"><span>chenek-balam-web.vercel.app/presentacion-el-chichonal/video</span><span>14</span></div>
+</section>
+
+<!-- 15 CONCLUSIONES Y CIERRE -->
 <section class="slide" data-notes="TODOS · Cada uno, en unos 30 segundos: qué aporté, qué aprendí y cómo benefició nuestra solución al socio. Al final, Alfredo cierra: «Como equipo aprendimos que no basta con implementar herramientas digitales: hay que enseñar a usarlas. Dejamos un CRM y una app que la agencia puede seguir usando. Gracias.»">
  <div class="pad">
   <div class="kicker">Conclusiones personales y cierre</div>
@@ -403,11 +447,11 @@ body:hover #hud,#hud.show{opacity:1}
   <div class="closing">
    <div><div class="kicker" style="color:var(--sulfur);margin-bottom:8px">Conclusión del equipo</div>
    <p>No basta con implementar herramientas digitales: <b>hay que enseñar a usarlas</b>. Dejamos un CRM y una app que la agencia puede seguir usando.</p></div>
-   <div style="display:flex;gap:18px;align-items:center"><div class="qr"><img src="/presentacion-el-chichonal/img/qr-crm.png" alt="Código QR: CRM" style="width:112px;height:112px"><span>CRM</span></div><div class="qr"><img src="/presentacion-el-chichonal/img/qr-apk.png" alt="Código QR: App" style="width:112px;height:112px"><span>App</span></div><div class="thanks">¡Gracias!</div></div>
+   <div style="display:flex;gap:18px;align-items:center"><div class="qr"><img src="/presentacion-el-chichonal/img/qr-crm.png" alt="Código QR: CRM" style="width:112px;height:112px"><span>CRM</span></div><div class="qr"><img src="/presentacion-el-chichonal/img/qr-app-pwa.png" alt="Código QR: App" style="width:112px;height:112px"><span>App</span></div><div class="thanks">¡Gracias!</div></div>
   </div>
   <p style="margin-top:14px;font-size:17px;color:var(--muted)">Fuentes: panel profesional de Meta del socio; bitácoras del Equipo 5; Anton y Rorres (2014), <i>Elementary Linear Algebra</i>; Lay et al. (2016), <i>Linear Algebra and Its Applications</i>.</p>
  </div>
- <div class="foot"><span>Equipo 5 · Álgebra Lineal ApS</span><span>14</span></div>
+ <div class="foot"><span>Equipo 5 · Álgebra Lineal ApS</span><span>15</span></div>
 </section>
 </div></div>
 
@@ -423,18 +467,18 @@ body:hover #hud,#hud.show{opacity:1}
 const slides=[...document.querySelectorAll(".slide")],deck=document.getElementById("deck");
 let i=0;
 function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);deck.style.transform=`scale(${s})`;}
-function go(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.classList.toggle("on",k===i));
+function go(n){document.querySelectorAll("video").forEach(v=>{try{v.pause()}catch(e){}});i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.classList.toggle("on",k===i));
  document.getElementById("prog").style.width=((i+1)/slides.length*100)+"%";document.getElementById("count").textContent=`${i+1} / ${slides.length}`;
  const nt=document.getElementById("nText");nt.textContent="";(slides[i].dataset.notes||"").split(/(?<=\.)\s+(?=[A-ZÁÉÍÓÚÑ¿])/).forEach(t=>{const p=document.createElement("p");p.textContent=t;nt.append(p);});
  try{history.replaceState(null,"","#s"+(i+1));}catch(e){}}
 function toggleNotes(){document.getElementById("notes").classList.toggle("on");}
 function full(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});}catch(e){}}
-addEventListener("keydown",e=>{if(["ArrowRight","PageDown"," ","Enter"].includes(e.key)){e.preventDefault();go(i+1);}
+addEventListener("keydown",e=>{if(e.target.tagName==="VIDEO"&&[" ","Enter"].includes(e.key))return;if(["ArrowRight","PageDown"," ","Enter"].includes(e.key)){e.preventDefault();go(i+1);}
  else if(["ArrowLeft","PageUp","Backspace"].includes(e.key)){e.preventDefault();go(i-1);}
  else if(e.key==="Home")go(0);else if(e.key==="End")go(slides.length-1);
  else if(e.key.toLowerCase()==="n")toggleNotes();else if(e.key.toLowerCase()==="f")full();});
-document.getElementById("viewport").addEventListener("click",e=>{if(e.target.closest("a"))return;go(e.clientX>innerWidth/2?i+1:i-1);});
-let tx=null;addEventListener("touchstart",e=>{tx=e.touches[0].clientX;},{passive:true});
+document.getElementById("viewport").addEventListener("click",e=>{if(e.target.closest("a,video,.noclick"))return;go(e.clientX>innerWidth/2?i+1:i-1);});
+let tx=null;addEventListener("touchstart",e=>{tx=e.target.closest("video")?null:e.touches[0].clientX;},{passive:true});
 addEventListener("touchend",e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40)go(dx<0?i+1:i-1);tx=null;});
 document.getElementById("bPrev").onclick=()=>go(i-1);document.getElementById("bNext").onclick=()=>go(i+1);
 document.getElementById("bNotes").onclick=toggleNotes;document.getElementById("nClose").onclick=toggleNotes;document.getElementById("bFull").onclick=full;
