@@ -1,0 +1,6 @@
+{
+  "appId": "mx.chichonal.agenda",
+  "appName": "Chichonal Agenda",
+  "webDir": "www",
+  "android": { "backgroundColor": "#173a2c" }
+}
