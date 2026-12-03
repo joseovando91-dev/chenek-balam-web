@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#173a2c">
 <title>Chichonal Agenda</title>
+<link rel="manifest" href="/app-el-chichonal/manifest.json">
+<link rel="apple-touch-icon" href="/app-el-chichonal/apple-touch-icon.png">
+<link rel="icon" href="/app-el-chichonal/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Chichonal">
 <style>
 :root{
   --forest:#173a2c;--forest2:#2f6b52;--moss:#4f8a6a;--lagoon:#8fd3c1;--lagoon2:#2a8c8c;--lava:#d4572a;--sulfur:#e8b04a;
@@ -87,6 +92,11 @@ textarea.in{min-height:90px;resize:vertical}
 @media (prefers-color-scheme:dark){.tip{background:linear-gradient(135deg,#1c3326,#173a38);color:#bfe7d3}}
 .tip b{display:block;margin-bottom:4px}
 .link{color:var(--lagoon2);font-weight:700;text-decoration:none}
+.install{display:none;align-items:center;gap:12px;background:linear-gradient(135deg,#d4572a,#e8b04a);color:#fff;border-radius:18px;padding:14px 16px;margin:14px 0;box-shadow:0 10px 24px rgba(212,87,42,.3)}
+.install.on{display:flex}
+.install .ic{font-size:30px}
+.install b{display:block;font-size:16px}.install span{font-size:13px;opacity:.95}
+.install button{margin-left:auto;flex:none;border:0;border-radius:12px;padding:10px 14px;font-weight:800;background:#fff;color:#9a3413;cursor:pointer}
 </style>
 </head>
 <body>
@@ -116,6 +126,7 @@ textarea.in{min-height:90px;resize:vertical}
   <button data-new="con"><i style="background:#e3f2e8">👤</i>Contacto</button>
   <button data-new="not"><i style="background:#fbe1d7">📌</i>Nota</button>
  </div>
+ <div class="install" id="installBox"><div class="ic">📲</div><div><b>Instala Chichonal Agenda</b><span id="installTxt">Úsala como app, sin abrir el navegador.</span></div><button id="installBtn" type="button">Instalar</button></div>
  <div id="alerts"></div>
  <h3>Hoy y próximos días</h3>
  <div id="homeAgenda"></div>
@@ -355,6 +366,28 @@ $("qCon").oninput=render;$("qNot").oninput=render;
 function onBack(){if($("sheet").classList.contains("on")){closeSheet();return true;}if(cur!=="inicio"){show("inicio");return true;}return false;}
 try{const A=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;if(A)A.addListener("backButton",()=>{if(!onBack())A.exitApp();});}catch(e){}
 render();setInterval(render,60000);
+/* ---------- PWA ---------- */
+(function(){
+ const isApp=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+ const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+ if(isApp||standalone)return;
+ if("serviceWorker" in navigator)navigator.serviceWorker.register("/app-el-chichonal-sw.js",{scope:"/app-el-chichonal"}).catch(()=>{});
+ const box=$("installBox"),btn=$("installBtn"),txt=$("installTxt");let ev=null;
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;box.classList.add("on");});
+ addEventListener("appinstalled",()=>{box.classList.remove("on");toast("¡App instalada! ✓");});
+ if(ios){box.classList.add("on");txt.textContent="En Safari: toca Compartir y luego «Agregar a inicio».";btn.textContent="Cómo";}
+ btn.onclick=async()=>{
+  if(ev){ev.prompt();const r=await ev.userChoice;if(r.outcome==="accepted")box.classList.remove("on");ev=null;return;}
+  openSheet(b=>{b.append(el("h2",null,"Instalar en tu teléfono"));
+   const ol=el("ol");ol.style.cssText="line-height:1.7;padding-left:22px";
+   (ios?["Abre esta página en Safari.","Toca el botón Compartir (cuadro con flecha).","Elige «Agregar a inicio» y confirma."]
+       :["Abre esta página en Chrome.","Toca el menú ⋮ (arriba a la derecha).","Elige «Instalar app» o «Agregar a la pantalla principal»."]).forEach(t=>ol.append(el("li",null,t)));
+   b.append(ol);const a=el("a","btn","Descargar APK para Android");a.href="/app-el-chichonal/chichonal-agenda.apk";a.style.cssText="display:block;text-align:center;text-decoration:none;margin-top:12px";b.append(a);
+   const x=el("button","btn ghost","Cerrar");x.style.cssText="width:100%;margin-top:10px";x.onclick=closeSheet;b.append(x);});
+ };
+ if(/[?&]instalar=1/.test(location.search))setTimeout(()=>{if(!ev)box.classList.add("on");box.scrollIntoView({behavior:"smooth"});},800);
+})();
 </script>
 </body>
 </html>

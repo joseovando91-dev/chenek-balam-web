@@ -128,6 +128,22 @@ body.big main{zoom:1.3}
 body.big .tip{font-size:15px}
 .real{font-size:12px;background:#e3f2e8;color:#1d5b37;border-radius:10px;padding:8px 10px;margin-bottom:12px}
 @media (prefers-color-scheme: dark){.real{background:#1f3a2a;color:#a6e3bd}}
+.promo-bg{position:fixed;inset:0;background:rgba(10,20,15,.55);z-index:50;display:none;align-items:center;justify-content:center;padding:18px}
+.promo-bg.on{display:flex;animation:pf .25s ease}
+@keyframes pf{from{opacity:0}to{opacity:1}}
+.promo{background:var(--card);border-radius:22px;max-width:440px;width:100%;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.promo .top{background:linear-gradient(135deg,#173a2c,#2f6b52);color:#f6f2e8;padding:22px 22px 18px;display:flex;gap:14px;align-items:center;position:relative}
+.promo .top img{width:64px;height:64px;border-radius:16px;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.promo .top h3{margin:0;font-size:20px}.promo .top p{margin:3px 0 0;font-size:13px;opacity:.85}
+.promo .x{position:absolute;top:10px;right:12px;border:0;background:rgba(255,255,255,.15);color:#fff;width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer}
+.promo .body{padding:18px 22px 22px}
+.promo ul{margin:0 0 14px;padding-left:20px;font-size:14px;line-height:1.6}
+.promo .acts{display:flex;flex-direction:column;gap:8px}
+.promo .acts a{display:block;text-align:center;text-decoration:none;font-weight:700;border-radius:12px;padding:12px}
+.promo .acts a.main{background:var(--lava);color:#fff}
+.promo .acts a.sec{border:1px solid var(--line);color:var(--ink)}
+.promo .qrbox{display:flex;gap:12px;align-items:center;margin-top:14px;font-size:12.5px;color:var(--muted)}
+.promo .qrbox img{width:96px;height:96px;border-radius:8px;border:1px solid var(--line)}
 footer{max-width:1180px;margin:0 auto;padding:6px 18px 30px;color:var(--muted);font-size:12px}
 .hidden{display:none}
 </style>
@@ -143,7 +159,7 @@ footer{max-width:1180px;margin:0 auto;padding:6px 18px 30px;color:var(--muted);f
    </div>
   </div>
   <div style="margin-top:10px"><span class="badge">Álgebra Lineal · ApS</span><span class="badge">Equipo 5 · ITTG</span><span class="badge">Datos: Semanas 5–13</span></div>
-  <div class="toolbar"><button id="bigBtn" type="button">🔍 Modo exposición (letra grande)</button><a href="/presentacion-el-chichonal">▶ Ver presentación final</a></div>
+  <div class="toolbar"><button id="appBtn" type="button">📲 Descargar la app</button><button id="bigBtn" type="button">🔍 Modo exposición (letra grande)</button><a href="/presentacion-el-chichonal">▶ Ver presentación final</a></div>
   <nav class="tabs" id="tabs">
    <button data-v="resumen" class="on">Resumen</button>
    <button data-v="planeador">Planeador matricial</button>
@@ -378,6 +394,19 @@ footer{max-width:1180px;margin:0 auto;padding:6px 18px 30px;color:var(--muted);f
 <footer>Fuentes: S8 Plan de Implementación, S9 Bitácora 1 (V0.3) y S10 V1 y Pruebas — Equipo 5, Álgebra Lineal, ITTG 2026. Parámetros de costos y precios: Semana 6 (pendientes de confirmar con el socio). Redes sociales: panel de Meta y registros de seguimiento del equipo (noviembre 2026). La sección Clientes usa prospectos de ejemplo editables.</footer>
 
 <div class="tip" id="tip"></div>
+<div class="promo-bg" id="promoBg" role="dialog" aria-modal="true" aria-labelledby="promoT">
+ <div class="promo">
+  <div class="top"><img src="/app-el-chichonal/icon-192.png" alt=""><div><h3 id="promoT">Descarga Chichonal Agenda</h3><p>La app de organización de la agencia</p></div><button class="x" id="promoX" type="button" aria-label="Cerrar">×</button></div>
+  <div class="body">
+   <ul><li>Contactos con botón de llamada y WhatsApp</li><li>Agenda de recorridos y publicaciones</li><li>Pendientes y recordatorios</li><li>Funciona sin internet una vez instalada</li></ul>
+   <div class="acts">
+    <a class="main" href="/app-el-chichonal?instalar=1">Instalar la app (Android y iPhone)</a>
+    <a class="sec" href="/app-el-chichonal/chichonal-agenda.apk">Descargar APK para Android</a>
+   </div>
+   <div class="qrbox"><img src="/app-el-chichonal/qr-app-pwa.png" alt="Código QR para instalar la app"><span>¿Estás en la computadora? Escanea con tu celular para instalarla ahí.</span></div>
+  </div>
+ </div>
+</div>
 
 <script>
 /* ======================= DATOS ======================= */
@@ -696,6 +725,10 @@ $("resetAdj").onclick=()=>{pAdj=0;cAdj=0;$("pAdj").value=0;$("cAdj").value=0;ren
 let rt;window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(renderAll,150);});
 $("practBtn").onclick=()=>{const v=parseInt($("practIn").value,10),o=$("practOut");
  if(v===24){o.textContent="✔ Correcto: 2·3 + 2·6 + 3·2 = 24";o.style.color=css("--ok");}else{o.textContent="✘ Pista: multiplica (2, 2, 3) por (3, 6, 2) posición por posición y suma.";o.style.color=css("--bad");}};
+const promo=$("promoBg");const openPromo=()=>promo.classList.add("on");const closePromo=()=>{promo.classList.remove("on");try{localStorage.setItem("crmPromoSeen","1");}catch(e){}};
+$("appBtn").onclick=openPromo;$("promoX").onclick=closePromo;promo.addEventListener("click",e=>{if(e.target===promo)closePromo();});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&promo.classList.contains("on"))closePromo();});
+try{if(localStorage.getItem("crmPromoSeen")!=="1")setTimeout(openPromo,1200);}catch(e){setTimeout(openPromo,1200);}
 $("bigBtn").onclick=()=>{document.body.classList.toggle("big");try{localStorage.setItem("crmBig",document.body.classList.contains("big")?"1":"0");}catch(e){}renderAll();};
 try{if(localStorage.getItem("crmBig")==="1")document.body.classList.add("big");}catch(e){}
 buildInputs();show(location.hash.slice(1));
