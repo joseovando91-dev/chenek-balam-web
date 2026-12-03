@@ -91,6 +91,17 @@ h2{font-size:64px;color:var(--forest);margin-bottom:14px}
 .closing{margin-top:26px;background:var(--forest);color:#e2eee7;border-radius:22px;padding:26px 34px;display:flex;align-items:center;justify-content:space-between;gap:30px}
 .closing p{font-size:27px;line-height:1.35}.closing b{color:#fff}
 .thanks{font-family:Fraunces,Georgia,serif;font-size:78px;font-weight:700;color:var(--lagoon);white-space:nowrap}
+.qr{display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;border-radius:16px;padding:10px 10px 8px;box-shadow:0 8px 20px rgba(0,0,0,.12)}
+.qr img{display:block;image-rendering:pixelated}
+.qr span{font-size:15px;font-weight:700;color:var(--forest)}
+.qrrow{display:flex;gap:20px;align-items:center;margin-top:20px}
+.qrrow p{font-size:21px;line-height:1.4;color:var(--muted)}.qrrow b{color:var(--ink)}.qrrow span{font-size:17px}
+.real-badge{display:inline-block;font-size:20px;font-weight:800;color:#1d5b37;background:#dff1e5;border:2px solid #9fd2b0;border-radius:99px;padding:8px 16px}
+.evgrid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:300px 300px;gap:16px}
+.slot{border:3px dashed #c8bda7;border-radius:20px;background:#fbf7ee;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;color:var(--muted)}
+.slot div{font-size:44px}.slot b{font-size:22px;color:var(--ink)}.slot span{font-size:18px}
+.slot.filled{border:0;background-size:cover;background-position:center;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.thumb{height:150px;border-radius:12px;border:4px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.18)}
 /* controles */
 #hud{position:fixed;right:12px;top:14px;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:99px;background:rgba(0,0,0,.6);color:#fff;font-size:14px;opacity:0;transition:opacity .3s;z-index:20}
 body:hover #hud,#hud.show{opacity:1}
@@ -249,11 +260,11 @@ body:hover #hud,#hud.show{opacity:1}
 </section>
 
 <!-- 8 ÁLGEBRA 3 -->
-<section class="slide" data-notes="ALFREDO · Este es el modelo final. Multiplicamos la matriz A por el plan de 4, 5 y 2 órdenes. Cada renglón es un producto punto: 8,750 por 4 más 12,000 por 5 más 18,750 por 2 da 132,500 pesos de margen. Igual salen 24 jornadas de guía y 15 despachos. Comparamos: el margen es mayor o igual que los costos fijos, y los recursos no pasan de 26 y 16. El plan es factible, con 4,391 pesos de superávit, pero solo 3.4 por ciento de margen de seguridad: si el precio baja 5 por ciento ya hay pérdida. Probando combinaciones encontramos que la mezcla 0, 1, 8 deja 33,892 pesos dentro de los mismos límites. Esta operación A por x es el motor del CRM.">
+<section class="slide" data-notes="ALFREDO · Este es el modelo final. Multiplicamos la matriz A por el plan de 4, 5 y 2 órdenes. Cada renglón es un producto punto: 8,750 por 4 más 12,000 por 5 más 18,750 por 2 da 132,500 pesos de margen. Igual salen 24 jornadas de guía y 15 despachos. Comparamos: el margen es mayor o igual que los costos fijos, y los recursos no pasan de 26 y 16. El plan es factible, con 4,391 pesos de superávit, pero solo 3.4 por ciento de margen de seguridad: si el precio baja 5 por ciento ya hay pérdida. Probando combinaciones encontramos que la mezcla 0, 1, 8 deja 33,892 pesos dentro de los mismos límites. En la gráfica se ven los siete planes que probamos contra la línea de costos fijos: verdes los factibles, amarillos los que se pasan de guías o transporte y rojo el que no cubre. Esta operación A por x es el motor del CRM.">
  <div class="pad">
   <div class="kicker">Álgebra lineal · 3 de 3 · el modelo final</div>
   <h2>A · x con desigualdades: el plan de 4, 5 y 2 órdenes</h2>
-  <div class="mx" style="margin-top:14px;font-size:30px">
+  <div class="mx" style="margin-top:6px;font-size:28px">
    <div class="mat" style="grid-template-columns:repeat(3,auto)"><span class="c1">8,750</span><span class="c1">12,000</span><span class="c1">18,750</span><span class="c2">2</span><span class="c2">2</span><span class="c2">3</span><span class="c3">2</span><span class="c3">1</span><span class="c3">1</span></div>
    <span>·</span><div class="mat"><span>4</span><span>5</span><span>2</span></div><span>=</span>
    <div class="mat"><span class="c1">132,500</span><span class="c2">24</span><span class="c3">15</span></div>
@@ -261,18 +272,22 @@ body:hover #hud,#hud.show{opacity:1}
     <div><span class="c1">≥ 128,108.33</span> &nbsp;✔ cubre costos</div><div><span class="c2">≤ 26</span> &nbsp;✔ guías</div><div><span class="c3">≤ 16</span> &nbsp;✔ transporte</div>
    </div>
   </div>
-  <div class="eq" style="font-size:23px;margin-top:20px"><div class="r">Producto punto, renglón 1: 8,750·4 + 12,000·5 + 18,750·2 = 35,000 + 60,000 + 37,500 = 132,500</div></div>
-  <div class="cards c3" style="margin-top:20px;gap:20px">
-   <div class="card moss" style="padding:20px 24px"><h3 style="font-size:26px">Plan factible</h3><p style="font-size:22px">Superávit <b style="color:var(--ink)">$4,391.67</b>, pero solo <b style="color:var(--ink)">3.4%</b> de margen de seguridad.</p></div>
-   <div class="card lava" style="padding:20px 24px"><h3 style="font-size:26px">Sensibilidad</h3><p style="font-size:22px">Si el precio baja 5%: déficit de <b style="color:var(--ink);white-space:nowrap">−$10,708</b>. Si el costo sube 5%: <b style="color:var(--ink);white-space:nowrap">−$4,083</b>.</p></div>
-   <div class="card lagoon" style="padding:20px 24px"><h3 style="font-size:26px">Mejor mezcla</h3><p style="font-size:22px">x = (0, 1, 8): margen $162,000 y superávit <b style="color:var(--ink)">$33,892</b> dentro de los límites.</p></div>
+  <div class="eq" style="font-size:22px;margin-top:12px;padding:12px 24px"><div class="r">Producto punto, renglón 1: 8,750·4 + 12,000·5 + 18,750·2 = 35,000 + 60,000 + 37,500 = 132,500</div></div>
+  <div style="display:grid;grid-template-columns:1.35fr 1fr;gap:26px;margin-top:16px;align-items:start">
+   <div class="card" style="padding:16px 20px 10px"><h3 style="font-size:23px;margin-bottom:2px">Margen de cada plan probado vs. costos fijos</h3><svg viewBox="0 0 720 300" style="width:100%;height:auto;font-family:Outfit,sans-serif"><rect x="35.5" y="181.0" width="66.1" height="63.0" rx="6" fill="#d4572a"/><text x="68.6" y="173.0" text-anchor="middle" font-size="17" font-weight="700" fill="#1c2620">52k</text><text x="68.6" y="270" text-anchor="middle" font-size="17" font-weight="500" fill="#1c2620">(6,0,0)</text><rect x="132.7" y="86.5" width="66.1" height="157.5" rx="6" fill="#4f8a6a"/><text x="165.7" y="78.5" text-anchor="middle" font-size="17" font-weight="700" fill="#1c2620">131k</text><text x="165.7" y="270" text-anchor="middle" font-size="17" font-weight="500" fill="#1c2620">(0,0,7)</text><rect x="229.8" y="85.0" width="66.1" height="159.0" rx="6" fill="#4f8a6a"/><text x="262.9" y="77.0" text-anchor="middle" font-size="17" font-weight="700" fill="#1c2620">132k</text><text x="262.9" y="270" text-anchor="middle" font-size="17" font-weight="800" fill="#1c2620">(4,5,2)</text><rect x="327.0" y="81.1" width="66.1" height="162.9" rx="6" fill="#4f8a6a"/><text x="360.0" y="73.1" text-anchor="middle" font-size="17" font-weight="700" fill="#1c2620">136k</text><text x="360.0" y="270" text-anchor="middle" font-size="17" font-weight="500" fill="#1c2620">(3,6,2)</text><rect x="424.1" y="74.5" width="66.1" height="169.5" rx="6" fill="#e8b04a"/><text x="457.1" y="66.5" text-anchor="middle" font-size="17" font-weight="700" fill="#1c2620">141k</text><text x="457.1" y="270" text-anchor="middle" font-size="17" font-weight="500" fill="#1c2620">(5,5,2)</text><rect x="521.3" y="62.5" width="66.1" height="181.5" rx="6" fill="#e8b04a"/><text x="554.3" y="54.5" text-anchor="middle" font-size="17" font-weight="700" fill="#1c2620">151k</text><text x="554.3" y="270" text-anchor="middle" font-size="17" font-weight="500" fill="#1c2620">(4,5,3)</text><rect x="618.4" y="49.6" width="66.1" height="194.4" rx="6" fill="#2a8c8c"/><text x="651.4" y="41.6" text-anchor="middle" font-size="17" font-weight="700" fill="#1c2620">162k</text><text x="651.4" y="270" text-anchor="middle" font-size="17" font-weight="500" fill="#1c2620">(0,1,8)</text><line x1="20" x2="700" y1="90.3" y2="90.3" stroke="#1c2620" stroke-width="2.5" stroke-dasharray="8 6"/><text x="24" y="82.3" font-size="15" fill="#1c2620" font-weight="700">CF $128k</text><line x1="20" x2="700" y1="244.0" y2="244.0" stroke="#ddd5c4" stroke-width="2"/><rect x="20" y="284" width="14" height="14" rx="3" fill="#4f8a6a"/><text x="40" y="296" font-size="15" fill="#5d6a62">Factible</text><rect x="125.6" y="284" width="14" height="14" rx="3" fill="#e8b04a"/><text x="145.6" y="296" font-size="15" fill="#5d6a62">Excede recursos</text><rect x="288.6" y="284" width="14" height="14" rx="3" fill="#d4572a"/><text x="308.6" y="296" font-size="15" fill="#5d6a62">No cubre CF</text><rect x="418.8" y="284" width="14" height="14" rx="3" fill="#2a8c8c"/><text x="438.8" y="296" font-size="15" fill="#5d6a62">Mejor mezcla</text></svg></div>
+   <div style="display:flex;flex-direction:column;gap:14px">
+    <div class="card moss" style="padding:16px 22px"><h3 style="font-size:24px">Plan base (4, 5, 2)</h3><p style="font-size:21px">Superávit <b style="color:var(--ink)">$4,391.67</b>; margen de seguridad de solo <b style="color:var(--ink)">3.4%</b>.</p></div>
+    <div class="card lava" style="padding:16px 22px"><h3 style="font-size:24px">Sensibilidad</h3><p style="font-size:21px">Precio −5% → <b style="color:var(--ink);white-space:nowrap">−$10,708</b> · costo +5% → <b style="color:var(--ink);white-space:nowrap">−$4,083</b></p></div>
+    <div class="card lagoon" style="padding:16px 22px"><h3 style="font-size:24px">Mejor mezcla (0, 1, 8)</h3><p style="font-size:21px">Superávit <b style="color:var(--ink)">$33,892</b> sin pasar los límites.</p></div>
+   </div>
   </div>
+ </div>
  </div>
  <div class="foot"><span>Este cálculo es el motor del CRM: cada cambio de órdenes repite A·x</span><span>8</span></div>
 </section>
 
 <!-- 9 PRODUCTO: CRM -->
-<section class="slide" data-notes="DANIELA · Ese cálculo lo convertimos en nuestro producto: el CRM El Chichonal. Es un tablero donde la agencia ve sus ingresos, costos, margen, el uso de guías y transporte, sus rutas y sus redes. Cada vez que cambian las órdenes, el CRM repite A por x y da un dictamen: factible, ajustado o no conviene. Con el plan base: 302 mil pesos de ingresos, 230 visitantes y 3.4 por ciento de margen de seguridad. Lo probamos con 10 casos y pasó 7; las fallas las corregimos en la versión 2.">
+<section class="slide" data-notes="DANIELA · Ese cálculo lo convertimos en nuestro producto: el CRM El Chichonal. Es un tablero donde la agencia ve sus ingresos, costos, margen, el uso de guías y transporte, sus rutas y sus redes. Cada vez que cambian las órdenes, el CRM repite A por x y da un dictamen: factible, ajustado o no conviene. Con el plan base: 302 mil pesos de ingresos, 230 visitantes y 3.4 por ciento de margen de seguridad. Lo probamos con 10 casos y pasó 7; las fallas las corregimos en la versión 2. Pueden escanear el código QR para abrirlo ahora mismo.">
  <div class="pad"><div class="split" style="grid-template-columns:1.15fr 1fr;gap:50px">
   <div><img src="/presentacion-el-chichonal/img/crm.jpg" alt="Tablero CRM El Chichonal" style="width:100%;border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.2);border:6px solid #fff"></div>
   <div>
@@ -287,70 +302,83 @@ body:hover #hud,#hud.show{opacity:1}
     <div><b>230</b><span>visitantes</span></div>
     <div><b>7 / 10</b><span>pruebas superadas (V1)</span></div>
    </div>
-   <p style="margin-top:20px;font-size:22px;color:var(--muted)">chenek-balam-web.vercel.app/crm-el-chichonal</p>
+   <div class="qrrow"><div class="qr"><img src="/presentacion-el-chichonal/img/qr-crm.png" alt="Código QR: Escanea y abre el CRM" style="width:160px;height:160px"><span>Escanea y abre el CRM</span></div><p>chenek-balam-web.vercel.app<br><b>/crm-el-chichonal</b><br><span>Funciona en celular y computadora</span></p></div>
   </div>
  </div></div>
  <div class="foot"><span>Diseño y desarrollo · producto</span><span>9</span></div>
 </section>
 
 <!-- 10 APP -->
-<section class="slide" data-notes="DANIELA · También hicimos una app sencilla, Chichonal Agenda, que se instala en Android. Sirve para organizar contactos, con botón para llamar o escribir por WhatsApp; registrar información importante como precios o qué llevar; planear recorridos; y llevar pendientes y recordatorios que se marcan en rojo cuando vencen. Todo desde el celular.">
+<section class="slide" data-notes="DANIELA · También hicimos una app sencilla, Chichonal Agenda, que se instala en Android. Sirve para organizar contactos, con botón para llamar o escribir por WhatsApp; registrar información importante como precios o qué llevar; planear recorridos; y llevar pendientes y recordatorios que se marcan en rojo cuando vencen. Todo desde el celular. Con este código QR se descarga e instala en cualquier celular Android.">
  <div class="pad"><div class="split" style="grid-template-columns:1fr 1.1fr;gap:40px">
   <div>
    <div class="kicker">A) Aplicación digital de organización</div>
    <h2>Chichonal Agenda</h2>
-   <p class="lead" style="font-size:27px">Una app <b>sencilla y fácil de usar</b> para organizar el trabajo sin herramientas complicadas.</p>
-   <ul class="ticks">
+   <p class="lead" style="font-size:25px">Una app <b>sencilla y fácil de usar</b> para organizar el trabajo sin herramientas complicadas.</p>
+   <ul class="ticks" style="margin-top:12px">
     <li>Organización y consulta de <b>contactos</b> (llamar o WhatsApp en un toque)</li>
     <li>Registro de <b>información importante</b></li>
     <li>Planificación de <b>actividades</b> y recorridos</li>
     <li><b>Pendientes y recordatorios</b> con aviso de vencidos</li>
     <li>Consulta desde el <b>celular</b> (APK para Android)</li>
    </ul>
+   <div class="qrrow" style="margin-top:14px"><div class="qr"><img src="/presentacion-el-chichonal/img/qr-apk.png" alt="Código QR: Descarga el APK" style="width:150px;height:150px"><span>Descarga el APK</span></div><p>Escanea con un celular Android<br><b>e instala Chichonal Agenda</b><br><span>Versión web: /app-el-chichonal</span></p></div>
   </div>
   <div class="phones"><img src="/presentacion-el-chichonal/img/app-inicio.jpg" alt="App, pantalla de inicio"><img src="/presentacion-el-chichonal/img/app-pendientes.jpg" alt="App, pendientes"><img src="/presentacion-el-chichonal/img/app-contacto.jpg" alt="App, contacto"></div>
  </div></div>
  <div class="foot"><span>Diseño y desarrollo · app</span><span>10</span></div>
 </section>
 
-<!-- 11 REDES Y EVIDENCIAS -->
-<section class="slide" data-notes="MIGUEL ÁNGEL · En redes apoyamos la administración de Facebook y abrimos su cuenta de TikTok. Capacitamos a los encargados sobre fotos, videos, publicaciones y los mejores horarios. Estas fotos de sus recorridos son el contenido que ahora comparten.">
+<!-- 11 ASESORÍAS REALES -->
+<section class="slide" data-notes="MIGUEL ÁNGEL · Las asesorías fueron reales. Por la distancia, nos reunimos por Zoom con los encargados para capacitarlos en el CRM, la app y el plan de contenidos; aquí están las capturas de esas sesiones. Por WhatsApp y llamadas dimos seguimiento y nos compartieron los datos de su negocio. Además apoyamos la administración de Facebook, abrimos su cuenta de TikTok y les enseñamos a hacer fotos, videos y publicaciones en los mejores horarios. Estas fotos son de sus recorridos reales.">
  <div class="pad">
-  <div class="kicker">Aplicación · redes y capacitación</div>
-  <h2>Facebook, TikTok y contenido real</h2>
-  <div style="display:grid;grid-template-columns:1fr 1.5fr;gap:30px;margin-top:26px;height:600px">
-   <div style="display:flex;flex-direction:column;gap:18px">
-    <div class="card lagoon" style="padding:22px 26px"><h3>Facebook</h3><p>Administración de la página «Servicios Turísticos Chichonal».</p></div>
-    <div class="card lagoon" style="padding:22px 26px"><h3>TikTok</h3><p>Cuenta nueva para destinos, recorridos y experiencias.</p></div>
-    <div class="card lagoon" style="padding:22px 26px"><h3>Capacitación</h3><p>Fotos, videos, publicaciones y horarios. Comunicación por WhatsApp y Zoom.</p></div>
+  <div class="kicker">Implementación · asesorías reales con el socio</div>
+  <h2>Asesorías reales, a distancia y en campo</h2>
+  <div style="display:grid;grid-template-columns:0.9fr 1.35fr;gap:34px;margin-top:22px">
+   <div>
+    <div class="real-badge">✔ Sesiones reales con los encargados de la agencia</div>
+    <ul class="ticks" style="margin-top:14px">
+     <li><b>Zoom:</b> capacitación en el CRM, la app y el plan de contenidos</li>
+     <li><b>WhatsApp y llamadas:</b> seguimiento y envío de datos del negocio</li>
+     <li><b>Facebook y TikTok:</b> administración de la página y cuenta nueva</li>
+     <li><b>Contenido:</b> fotos, videos, publicaciones y horarios por plataforma</li>
+    </ul>
    </div>
-   <div style="display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:1fr 1fr;gap:18px">
-    <div class="photo" style="grid-row:1/3;background-image:url(/presentacion-el-chichonal/img/grupo-bandera.jpg)"></div>
+   <div class="evgrid">
+    <div class="slot" data-slot="zoom1"><div>📷</div><b>Captura de Zoom · sesión 1</b><span>Capacitación con el encargado</span></div>
+    <div class="slot" data-slot="zoom2"><div>📷</div><b>Captura de Zoom · sesión 2</b><span>Revisión del CRM y la app</span></div>
+    <div class="photo" style="background-image:url(/presentacion-el-chichonal/img/grupo-bandera.jpg)"></div>
     <div class="photo" style="background-image:url(/presentacion-el-chichonal/img/mirador.jpg)"></div>
-    <div class="photo" style="background-image:url(/presentacion-el-chichonal/img/grupo-crater.jpg)"></div>
    </div>
   </div>
  </div>
- <div class="foot"><span>Fotos de recorridos compartidas por la agencia</span><span>11</span></div>
+ <div class="foot"><span>Evidencias: capturas de las sesiones y fotos de recorridos compartidas por la agencia</span><span>11</span></div>
 </section>
 
 <!-- 12 RESULTADOS -->
-<section class="slide" data-notes="ITZURY · Estos son los resultados. En nuestros cortes de seguimiento, las visualizaciones pasaron de 1,189 a 1,699: un 43 por ciento más, calculado como final menos inicial entre inicial. Las interacciones subieron de 25 a 34 y los seguidores nuevos de 3 a 13. En otro corte hubo 11 conversaciones iniciadas. Y en el panel de 28 días los seguidores nuevos pasaron de 7 a 21. El límite: el panel no mide ventas; falta registrar cuántos mensajes terminan en reservación.">
+<section class="slide" data-notes="ITZURY · Estos números son reales: salen del panel profesional de Facebook de la agencia, y aquí están las capturas. En nuestros cortes de seguimiento, las visualizaciones pasaron de 1,189 a 1,699, un 43 por ciento más, calculado como final menos inicial entre inicial. Las interacciones subieron de 25 a 34 y los seguidores nuevos de 3 a 13. En el panel de 28 días, las visualizaciones pasaron de 6,647 a 7,397 y los seguidores nuevos de 7 a 21. El límite: el panel no mide ventas; falta registrar cuántos mensajes terminan en reservación.">
  <div class="pad">
-  <div class="kicker">Resultados · antes y después</div>
-  <h2>La página empezó a moverse</h2>
-  <div class="big3" style="margin-top:24px">
-   <div class="stat"><div class="l">Visualizaciones</div><div class="v">1,699 <small>de 1,189</small></div><span class="d">+43%</span></div>
-   <div class="stat"><div class="l">Interacciones</div><div class="v">34 <small>de 25</small></div><span class="d">+36%</span></div>
-   <div class="stat"><div class="l">Seguidores nuevos</div><div class="v">13 <small>de 3</small></div><span class="d">4.3 veces</span></div>
+  <div class="kicker">Resultados · datos reales del panel de Meta</div>
+  <h2>Los números reales: antes y después</h2>
+  <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:28px;margin-top:16px">
+   <div class="card" style="padding:18px 22px 8px">
+    <h3 style="font-size:24px;margin-bottom:0">Visualizaciones de la página <span class="d" style="font-size:20px;vertical-align:middle;margin-left:8px">+43%</span></h3>
+    <svg viewBox="0 0 820 380" style="width:100%;height:auto;font-family:Outfit,sans-serif"><line x1="70" x2="770" y1="334.0" y2="334.0" stroke="#e6dfd0"/><text x="60" y="340.0" text-anchor="end" font-size="17" fill="#5d6a62">1,000</text><line x1="70" x2="770" y1="260.5" y2="260.5" stroke="#e6dfd0"/><text x="60" y="266.5" text-anchor="end" font-size="17" fill="#5d6a62">1,200</text><line x1="70" x2="770" y1="187.0" y2="187.0" stroke="#e6dfd0"/><text x="60" y="193.0" text-anchor="end" font-size="17" fill="#5d6a62">1,400</text><line x1="70" x2="770" y1="113.5" y2="113.5" stroke="#e6dfd0"/><text x="60" y="119.5" text-anchor="end" font-size="17" fill="#5d6a62">1,600</text><line x1="70" x2="770" y1="40.0" y2="40.0" stroke="#e6dfd0"/><text x="60" y="46.0" text-anchor="end" font-size="17" fill="#5d6a62">1,800</text><path d="M70.0 334.0 L70.0 264.5 L303.3 242.9 L536.7 206.1 L770.0 77.1 L770.0 334.0 Z" fill="#d4572a" opacity=".10"/><path d="M70.0 264.5 L303.3 242.9 L536.7 206.1 L770.0 77.1" fill="none" stroke="#d4572a" stroke-width="5" stroke-linejoin="round"/><circle cx="70.0" cy="264.5" r="9" fill="#d4572a" stroke="#fffdf8" stroke-width="3"/><text x="70.0" y="246.5" text-anchor="middle" font-size="22" font-weight="800" fill="#1c2620">1,189</text><text x="70.0" y="368" text-anchor="middle" font-size="18" fill="#5d6a62">Corte 1</text><circle cx="303.3" cy="242.9" r="9" fill="#d4572a" stroke="#fffdf8" stroke-width="3"/><text x="303.3" y="224.9" text-anchor="middle" font-size="22" font-weight="800" fill="#1c2620">1,248</text><text x="303.3" y="368" text-anchor="middle" font-size="18" fill="#5d6a62">Corte 2</text><circle cx="536.7" cy="206.1" r="9" fill="#d4572a" stroke="#fffdf8" stroke-width="3"/><text x="536.7" y="188.1" text-anchor="middle" font-size="22" font-weight="800" fill="#1c2620">1,348</text><text x="536.7" y="368" text-anchor="middle" font-size="18" fill="#5d6a62">Corte 3</text><circle cx="770.0" cy="77.1" r="9" fill="#d4572a" stroke="#fffdf8" stroke-width="3"/><text x="770.0" y="59.1" text-anchor="middle" font-size="22" font-weight="800" fill="#1c2620">1,699</text><text x="770.0" y="368" text-anchor="middle" font-size="18" fill="#5d6a62">Corte 4</text></svg>
+   </div>
+   <div style="display:flex;flex-direction:column;gap:16px">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+     <div class="card" style="padding:14px 16px"><svg viewBox="0 0 360 230" style="width:100%;height:auto;font-family:Outfit,sans-serif"><text x="0" y="22" font-size="20" font-weight="700" fill="#1c2620">Interacciones</text><rect x="40" y="96.5" width="110" height="93.5" rx="8" fill="#b9c7bd"/><text x="95" y="88.5" text-anchor="middle" font-size="24" font-weight="800" fill="#1c2620">25</text><text x="95" y="218" text-anchor="middle" font-size="16" fill="#5d6a62">Antes</text><rect x="200" y="62.9" width="110" height="127.1" rx="8" fill="#2a8c8c"/><text x="255" y="54.9" text-anchor="middle" font-size="24" font-weight="800" fill="#1c2620">34</text><text x="255" y="218" text-anchor="middle" font-size="16" fill="#5d6a62">Después</text></svg></div>
+     <div class="card" style="padding:14px 16px"><svg viewBox="0 0 360 230" style="width:100%;height:auto;font-family:Outfit,sans-serif"><text x="0" y="22" font-size="20" font-weight="700" fill="#1c2620">Seguidores nuevos</text><rect x="40" y="160.7" width="110" height="29.3" rx="8" fill="#b9c7bd"/><text x="95" y="152.7" text-anchor="middle" font-size="24" font-weight="800" fill="#1c2620">3</text><text x="95" y="218" text-anchor="middle" font-size="16" fill="#5d6a62">Antes</text><rect x="200" y="62.9" width="110" height="127.1" rx="8" fill="#d4572a"/><text x="255" y="54.9" text-anchor="middle" font-size="24" font-weight="800" fill="#1c2620">13</text><text x="255" y="218" text-anchor="middle" font-size="16" fill="#5d6a62">Después</text></svg></div>
+    </div>
+    <div class="card" style="padding:16px 20px;display:flex;gap:18px;align-items:center">
+     <img src="/presentacion-el-chichonal/img/meta-1.jpg" alt="Captura del panel de Meta, primera consulta" class="thumb"><img src="/presentacion-el-chichonal/img/meta-3.jpg" alt="Captura del panel de Meta, tercera consulta" class="thumb">
+     <div><div class="real-badge" style="font-size:17px">✔ Capturas reales del panel</div><p style="font-size:20px;margin-top:8px">28 días: <b style="color:var(--ink)">6,647 → 7,397</b> visualizaciones y <b style="color:var(--ink)">7 → 21</b> seguidores. Otro corte: <b style="color:var(--ink)">11</b> conversaciones.</p></div>
+    </div>
+   </div>
   </div>
-  <div class="cards c2" style="margin-top:24px">
-   <div class="card"><h3>Otro corte de estadísticas</h3><div style="display:flex;gap:34px;font-size:22px;color:var(--muted);margin-top:8px"><div><b style="font-size:38px;color:var(--ink)">2,427</b><br>visualiz.</div><div><b style="font-size:38px;color:var(--ink)">408</b><br>interacc.</div><div><b style="font-size:38px;color:var(--lava)">11</b><br>conversac.</div></div></div>
-   <div class="card"><h3>Panel de Meta · 28 días</h3><div style="display:flex;gap:34px;font-size:22px;color:var(--muted);margin-top:8px"><div><b style="font-size:38px;color:var(--ink)">6,647 → 7,397</b><br>visualizaciones</div><div><b style="font-size:38px;color:var(--lava)">7 → 21</b><br>seguidores</div></div></div>
-  </div>
-  <p style="margin-top:18px;font-size:22px;color:var(--muted)"><b style="color:var(--ink)">Límite:</b> el panel no mide ventas; falta registrar cuántos mensajes terminan en reservación.</p>
+  <p style="margin-top:12px;font-size:20px;color:var(--muted)"><b style="color:var(--ink)">Límite:</b> el panel no mide ventas; falta registrar cuántos mensajes terminan en reservación.</p>
  </div>
- <div class="foot"><span>Fuente: registros de seguimiento del equipo y panel profesional de Facebook, noviembre 2026</span><span>12</span></div>
+ <div class="foot"><span>Fuente: panel profesional de Facebook «Servicios Turísticos Chichonal» y registros de seguimiento del equipo, noviembre 2026</span><span>12</span></div>
 </section>
 
 <!-- 13 OPINIÓN DEL SOCIO -->
@@ -399,7 +427,7 @@ body:hover #hud,#hud.show{opacity:1}
   <div class="closing">
    <div><div class="kicker" style="color:var(--sulfur);margin-bottom:8px">Conclusión del equipo</div>
    <p>No basta con implementar herramientas digitales: <b>hay que enseñar a usarlas</b>. Dejamos un CRM y una app que la agencia puede seguir usando.</p></div>
-   <div class="thanks">¡Gracias!</div>
+   <div style="display:flex;gap:18px;align-items:center"><div class="qr"><img src="/presentacion-el-chichonal/img/qr-crm.png" alt="Código QR: CRM" style="width:112px;height:112px"><span>CRM</span></div><div class="qr"><img src="/presentacion-el-chichonal/img/qr-apk.png" alt="Código QR: App" style="width:112px;height:112px"><span>App</span></div><div class="thanks">¡Gracias!</div></div>
   </div>
   <p style="margin-top:14px;font-size:17px;color:var(--muted)">Fuentes: panel profesional de Meta del socio; bitácoras del Equipo 5; Anton y Rorres (2014), <i>Elementary Linear Algebra</i>; Lay et al. (2016), <i>Linear Algebra and Its Applications</i>.</p>
  </div>
