@@ -62,6 +62,26 @@ h2{font-size:64px;color:var(--forest);margin-bottom:14px}
 .member .n{font-size:27px;font-weight:700;line-height:1.2}
 .member .r{font-size:21px;color:var(--lava);font-weight:700;margin:6px 0 12px;text-transform:uppercase;letter-spacing:.06em}
 .member ul{padding-left:22px;font-size:22px;color:var(--muted);line-height:1.5}
+.tl{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:30px;position:relative}
+.tl-i{background:#fffdf8;border:2px solid var(--line);border-radius:18px;padding:16px 18px;min-height:128px}
+.tl-i b{display:block;font-size:28px;color:var(--forest2);margin-bottom:6px}
+.tl-i span{font-size:21px;line-height:1.3;color:var(--muted)}
+.tl-i.hot{background:var(--forest);border-color:var(--forest)}.tl-i.hot b{color:var(--sulfur)}.tl-i.hot span{color:#e2eee7}
+.kgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.kgrid div{background:#fffdf8;border:2px solid var(--line);border-radius:16px;padding:14px 16px}
+.kgrid b{display:block;font-size:34px;letter-spacing:-.01em}
+.kgrid span{font-size:18px;color:var(--muted)}
+.kgrid .warn{border-color:var(--sulfur);background:#fff6df}
+.ticks{list-style:none;padding:0;margin-top:22px}
+.ticks li{font-size:26px;line-height:1.35;margin:12px 0;padding-left:44px;position:relative;color:var(--muted)}
+.ticks li b{color:var(--ink)}
+.ticks li::before{content:"✓";position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--moss);color:#fff;font-size:20px;display:flex;align-items:center;justify-content:center;font-weight:800}
+.phones{display:flex;gap:18px;justify-content:center;align-items:flex-start}
+.phones img{width:31%;border-radius:26px;border:7px solid #1c2620;box-shadow:0 16px 36px rgba(0,0,0,.25)}
+.phones img:nth-child(2){margin-top:50px}
+.play{width:150px;height:150px;border-radius:50%;background:var(--lava);color:#fff;font-size:64px;display:flex;align-items:center;justify-content:center;margin:36px auto 30px;box-shadow:0 0 0 18px rgba(212,87,42,.25);padding-left:12px}
+.stages{display:flex;gap:16px;justify-content:center}
+.stages span{font-size:24px;font-weight:700;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:10px 20px}
 /* controles */
 #hud{position:fixed;right:12px;top:14px;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:99px;background:rgba(0,0,0,.6);color:#fff;font-size:14px;opacity:0;transition:opacity .3s;z-index:20}
 body:hover #hud,#hud.show{opacity:1}
@@ -78,9 +98,8 @@ body:hover #hud,#hud.show{opacity:1}
 <body>
 <div id="prog"></div>
 <div id="viewport"><div id="deck">
-
 <!-- 1 PORTADA -->
-<section class="slide dark" data-notes="Buenas tardes. Somos el Equipo 5 de Álgebra Lineal. Durante este proyecto trabajamos con una agencia de servicios ecoturísticos ubicada en Chapultenango, Chiapas.">
+<section class="slide dark" data-notes="Buenas tardes. Somos el Equipo 5 de Álgebra Lineal. Durante este proyecto trabajamos con una agencia de servicios ecoturísticos ubicada en Chapultenango, Chiapas, y hoy les presentamos cómo la ayudamos a organizarse y a crecer en internet.">
  <div class="bgimg" style="background-image:url(/presentacion-el-chichonal/img/grupo-crater.jpg);background-position:70% center"></div>
  <div class="shade"></div>
  <div class="pad" style="display:flex;flex-direction:column;justify-content:center">
@@ -109,174 +128,180 @@ body:hover #hud,#hud.show{opacity:1}
 </section>
 
 <!-- 3 DIAGNÓSTICO -->
-<section class="slide" data-notes="Al comenzar, identificamos que la empresa tenía dificultades para aprovechar las herramientas digitales. Sus encargados no estaban completamente familiarizados con las nuevas tecnologías, lo que complicaba la administración de sus redes sociales, la creación de contenido y la actualización de su información. También enfrentamos una dificultad como equipo: la distancia entre Tuxtla Gutiérrez y Chapultenango, por lo que tuvimos que organizarnos mediante reuniones virtuales y llamadas.">
+<section class="slide" data-notes="Al comenzar, identificamos que la empresa tenía dificultades para aprovechar las herramientas digitales. Sus encargados no estaban completamente familiarizados con las nuevas tecnologías, lo que complicaba la administración de sus redes sociales, la creación de contenido y la actualización de su información. Además, no tenían un lugar donde ver sus números: costos, márgenes y recursos. También enfrentamos una dificultad como equipo: la distancia entre Tuxtla Gutiérrez y Chapultenango, por lo que nos organizamos con reuniones virtuales y llamadas.">
  <div class="pad">
-  <div class="kicker">Diagnóstico del problema</div>
+  <div class="kicker">Socio y problema · diagnóstico</div>
   <h2>¿Qué encontramos al llegar?</h2>
   <div class="cards c4">
    <div class="card lava"><h3>Poca experiencia digital</h3><p>Los encargados no estaban familiarizados con las nuevas tecnologías.</p></div>
    <div class="card lava"><h3>Redes difíciles de administrar</h3><p>Publicar con constancia y responder mensajes era complicado.</p></div>
-   <div class="card lava"><h3>Contenido e información desactualizados</h3><p>Faltaban fotos, videos y datos al día de los recorridos.</p></div>
+   <div class="card lava"><h3>Sin control de sus números</h3><p>Costos, márgenes, guías y transporte no estaban en un solo lugar.</p></div>
    <div class="card sulfur"><h3>Reto del equipo: la distancia</h3><p>Tuxtla Gutiérrez – Chapultenango. Nos organizamos con reuniones virtuales y llamadas.</p></div>
   </div>
-  <p class="lead" style="margin-top:44px"><b>Problema central:</b> la agencia tenía un buen producto turístico, pero <b>poca visibilidad y poca organización digital</b> para atraer y atender clientes.</p>
+  <p class="lead" style="margin-top:44px"><b>Problema central:</b> un buen producto turístico con <b>poca visibilidad</b> y <b>poca organización digital</b> para atraer y atender clientes.</p>
  </div>
  <div class="foot"><span>Socio y problema</span><span>3</span></div>
 </section>
 
 <!-- 4 OBJETIVO Y SOLUCIÓN -->
-<section class="slide" data-notes="Nuestro objetivo fue mejorar la presencia de la agencia en internet, aumentar su alcance y facilitar la organización de sus actividades y contactos. Para lograrlo propusimos cuatro acciones principales: desarrollar una aplicación digital de organización, implementar una estrategia de marketing, fortalecer sus redes sociales y actualizar su presencia en Google.">
+<section class="slide" data-notes="Nuestro objetivo fue mejorar la presencia de la agencia en internet, aumentar su alcance y facilitar la organización de sus actividades y contactos. Para lograrlo propusimos cuatro acciones: el CRM con los indicadores del negocio, una aplicación de organización, una estrategia de marketing con redes sociales, y actualizar su presencia en Google.">
  <div class="pad">
-  <div class="kicker">Objetivo y justificación</div>
+  <div class="kicker">Objetivos y justificación</div>
   <h2>Más alcance, más orden</h2>
   <p class="lead">Mejorar la presencia de la agencia en internet, <b>aumentar su alcance</b> y <b>facilitar la organización</b> de sus actividades y contactos.</p>
   <div class="cards c4">
-   <div class="card"><div class="num">1</div><h3>Aplicación de organización</h3><p>Contactos, actividades, pendientes y recordatorios en un solo lugar.</p></div>
-   <div class="card"><div class="num">2</div><h3>Estrategia de marketing</h3><p>Qué publicar, cómo y cuándo en cada plataforma.</p></div>
-   <div class="card"><div class="num">3</div><h3>Redes sociales</h3><p>Administración de Facebook y apertura de TikTok.</p></div>
+   <div class="card"><div class="num">1</div><h3>CRM del negocio</h3><p>Costos, márgenes, rutas y redes en un solo tablero.</p></div>
+   <div class="card"><div class="num">2</div><h3>App de organización</h3><p>Contactos, actividades, pendientes y recordatorios en el celular.</p></div>
+   <div class="card"><div class="num">3</div><h3>Marketing y redes</h3><p>Facebook, TikTok y un plan de qué, cómo y cuándo publicar.</p></div>
    <div class="card"><div class="num">4</div><h3>Presencia en Google</h3><p>Información actualizada para que los turistas la encuentren.</p></div>
   </div>
  </div>
  <div class="foot"><span>Objetivos y solución</span><span>4</span></div>
 </section>
 
-<!-- 5 FUNDAMENTO: MATRICES -->
-<section class="slide" data-notes="Aquí conectamos el proyecto con Álgebra Lineal. Modelamos la operación de la agencia con una matriz A: el primer renglón son los márgenes por orden de cada paquete, el segundo las jornadas de guía y el tercero los despachos de transporte. El vector x son las órdenes del mes. Con un solo producto A por x obtenemos al mismo tiempo el margen, las guías y el transporte que necesita el plan, y los comparamos con los costos fijos y los límites de recursos.">
+<!-- 5 EQUIPO Y FUNCIONES -->
+<section class="slide" data-notes="Para trabajar a distancia nos repartimos funciones claras. Alfredo coordinó al equipo y las reuniones; Itzury se encargó de los datos, las capturas y las evidencias; Daniela fue la responsable técnica de construir el modelo y las herramientas; y Miguel Ángel fue el enlace con el socio, quien pedía la información y organizaba las visitas.">
+ <div class="pad">
+  <div class="kicker">Nuestro equipo</div>
+  <h2>Función de cada integrante</h2>
+  <div class="cards c4" style="margin-top:34px">
+   <div class="member" style="border-top:8px solid var(--forest2)"><div class="n">Ovando Pérez Cristian Alfredo</div><div class="r">Coordinación</div><ul><li>Organizó reuniones y reparto de tareas</li><li>Dio seguimiento al cronograma</li><li>Integró las entregas semanales</li></ul></div>
+   <div class="member" style="border-top:8px solid var(--lagoon2)"><div class="n">Morales de los Santos Itzury Yosselin</div><div class="r">Datos y evidencias</div><ul><li>Capturó y verificó los datos</li><li>Registró estadísticas de redes</li><li>Reunió fotos y capturas</li></ul></div>
+   <div class="member" style="border-top:8px solid var(--sulfur)"><div class="n">Domínguez Ramos Daniela Montserrat</div><div class="r">Responsable técnico</div><ul><li>Diseñó el libro de cálculo y el modelo matricial</li><li>Construyó la hoja de márgenes y el planeador</li></ul></div>
+   <div class="member" style="border-top:8px solid var(--lava)"><div class="n">Cruz Aguilar Miguel Ángel</div><div class="r">Enlace con el socio</div><ul><li>Contacto con los encargados</li><li>Solicitó precios y costos</li><li>Coordinó las visitas de campo</li></ul></div>
+  </div>
+ </div>
+ <div class="foot"><span>Roles definidos en el plan de implementación (Semana 8)</span><span>5</span></div>
+</section>
+
+<!-- 6 BITÁCORA -->
+<section class="slide" data-notes="Esta es la bitácora del proyecto, semana por semana. Empezamos eligiendo al socio y la necesidad; luego hicimos el diagnóstico con los costos y precios reales; planteamos el sistema de ecuaciones y, cuando no tuvo solución factible, lo corregimos con desigualdades; hicimos el plan de implementación; construimos la herramienta en versiones 0.3, 1 y 2 con pruebas; y en las últimas semanas implementamos con el socio y medimos los resultados.">
+ <div class="pad">
+  <div class="kicker">Bitácora del proyecto</div>
+  <h2>13 semanas, paso a paso</h2>
+  <div class="tl">
+   <div class="tl-i"><b>S1–4</b><span>Elegimos al socio y la necesidad</span></div>
+   <div class="tl-i"><b>S5</b><span>Diagnóstico: costos y precios reales</span></div>
+   <div class="tl-i"><b>S6</b><span>Sistema 3×3 de paquetes A, B y C</span></div>
+   <div class="tl-i"><b>S7</b><span>Corrección: desigualdades y propuesta</span></div>
+   <div class="tl-i"><b>S8</b><span>Plan de implementación y roles</span></div>
+   <div class="tl-i"><b>S9</b><span>Versión 0.3 de la herramienta (35%)</span></div>
+   <div class="tl-i"><b>S10</b><span>Versión 1 y 10 pruebas (75%)</span></div>
+   <div class="tl-i"><b>S11</b><span>Versión 2: CRM, app y manual</span></div>
+   <div class="tl-i"><b>S12</b><span>Implementación con el socio y redes</span></div>
+   <div class="tl-i hot"><b>S13</b><span>Medición antes/después y exposición</span></div>
+  </div>
+  <p class="lead" style="margin-top:34px;font-size:27px"><b>Un error que nos enseñó:</b> el sistema de igualdades de la Semana 6 no tenía solución factible. Lo documentamos y cambiamos el modelo a desigualdades.</p>
+ </div>
+ <div class="foot"><span>Bitácoras semanales del Equipo 5</span><span>6</span></div>
+</section>
+
+<!-- 7 FUNDAMENTO -->
+<section class="slide" data-notes="Aquí conectamos el proyecto con Álgebra Lineal. Modelamos la operación con una matriz A: el primer renglón son los márgenes por orden de cada paquete, el segundo las jornadas de guía y el tercero los despachos de transporte. El vector x son las órdenes del mes. Con un solo producto A por x obtenemos al mismo tiempo el margen, las guías y el transporte, y los comparamos con los costos fijos y los límites. Para medir resultados usamos la variación porcentual: final menos inicial, entre el inicial.">
  <div class="pad">
   <div class="kicker">Fundamento · Álgebra Lineal</div>
   <h2>El negocio como una matriz: A · x</h2>
-  <p class="lead">Cada <b>renglón</b> de A describe una orden de cada paquete; el vector <b>x</b> dice cuántas órdenes vendemos en el mes.</p>
-  <div class="mx">
+  <div class="mx" style="margin-top:18px">
    <span>A =</span>
    <div class="mat" style="grid-template-columns:repeat(3,auto)"><span>8,750</span><span>12,000</span><span>18,750</span><span>2</span><span>2</span><span>3</span><span>2</span><span>1</span><span>1</span></div>
    <span>x =</span>
    <div class="mat"><span>4</span><span>5</span><span>2</span></div>
    <span>A·x =</span>
    <div class="mat"><span>$132,500</span><span>24</span><span>15</span></div>
+   <div style="font-family:Outfit,sans-serif;font-size:24px;color:var(--muted);line-height:1.5;margin-left:14px">renglón 1: margen por orden<br>renglón 2: jornadas de guía<br>renglón 3: despachos de transporte</div>
   </div>
   <div class="eq">
    <div class="r"><b>Margen:</b> 8,750·4 + 12,000·5 + 18,750·2 = $132,500 <span class="hl">≥ costos fijos $128,108</span></div>
-   <div class="r"><b>Guías:</b> 2·4 + 2·5 + 3·2 = 24 <span class="hl">≤ 26 disponibles</span> &nbsp; <b>Transporte:</b> 2·4 + 1·5 + 1·2 = 15 <span class="hl">≤ 16</span></div>
+   <div class="r"><b>Guías:</b> 24 <span class="hl">≤ 26</span> &nbsp; <b>Transporte:</b> 15 <span class="hl">≤ 16</span> &nbsp; <b>Medición:</b> Δ% = (final − inicial) ÷ inicial</div>
   </div>
  </div>
- <div class="foot"><span>Paquetes A Académico · B Ecoturismo · C Expedición científica · datos de la Semana 6</span><span>5</span></div>
+ <div class="foot"><span>Paquetes A Académico · B Ecoturismo · C Expedición científica · datos de la Semana 6</span><span>7</span></div>
 </section>
 
-<!-- 6 FUNDAMENTO: INDICADORES -->
-<section class="slide" data-notes="También usamos matemáticas para medir resultados. Para saber cuánto creció cada indicador usamos la variación porcentual: valor final menos valor inicial, entre el inicial. Por ejemplo, las visualizaciones pasaron de 1,189 a 1,699, lo que da un crecimiento de 43 por ciento. Y la tasa de interacción nos dice qué parte de quienes ven el contenido realmente reacciona.">
- <div class="pad">
-  <div class="kicker">Fundamento · Medición</div>
-  <h2>¿Cómo medimos si funcionó?</h2>
-  <div class="cards c2">
-   <div class="card lagoon">
-    <h3>Variación porcentual</h3>
-    <p style="font-size:30px;color:var(--ink);margin:14px 0">Δ% = (final − inicial) ÷ inicial</p>
-    <p>Visualizaciones: (1,699 − 1,189) ÷ 1,189 = <b style="color:var(--ink)">0.43 → +43%</b></p>
-   </div>
-   <div class="card moss">
-    <h3>Tasa de interacción</h3>
-    <p style="font-size:30px;color:var(--ink);margin:14px 0">interacciones ÷ visualizaciones</p>
-    <p>Corte final: 34 ÷ 1,699 = <b style="color:var(--ink)">2%</b> de quienes ven el contenido reaccionan.</p>
-   </div>
-  </div>
-  <p class="lead" style="margin-top:40px">Comparamos <b>antes y después</b> con los datos del panel de Meta y con nuestros registros de seguimiento.</p>
- </div>
- <div class="foot"><span>Fundamento</span><span>6</span></div>
-</section>
-
-<!-- 7 DESARROLLO: APP -->
-<section class="slide" data-notes="Durante el desarrollo trabajamos con diferentes herramientas. Creamos una aplicación digital para organizar contactos, actividades, pendientes y recordatorios, y un tablero CRM con los indicadores clave del negocio: ingresos, costos, uso de guías y transporte, rutas y redes sociales.">
- <div class="pad"><div class="split" style="grid-template-columns:1.25fr 1fr">
+<!-- 8 PRODUCTO: CRM -->
+<section class="slide" data-notes="Nuestro producto principal es el CRM, un tablero de gestión de clientes e indicadores del negocio. En él la agencia ve sus ingresos, costos, margen, el uso de guías y transporte, un árbol con sus rutas, simulaciones de escenarios y sus métricas de redes. Con los datos del socio, el plan base de 4, 5 y 2 órdenes deja 302 mil pesos de ingresos y un superávit de 4,391 pesos, pero con un margen de seguridad de solo 3.4 por ciento. Ese dato fue clave para recomendarle cuidar sus costos.">
+ <div class="pad"><div class="split" style="grid-template-columns:1.15fr 1fr;gap:50px">
   <div><img src="/presentacion-el-chichonal/img/crm.jpg" alt="Tablero CRM El Chichonal" style="width:100%;border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.2);border:6px solid #fff"></div>
   <div>
-   <div class="kicker">Diseño y desarrollo</div>
-   <h2>Aplicación de organización y tablero CRM</h2>
-   <p class="lead" style="margin-top:14px">Reúne en un solo lugar:</p>
-   <div style="margin-top:18px"><span class="tag">Contactos</span><span class="tag">Actividades</span><span class="tag">Pendientes</span><span class="tag">Recordatorios</span><span class="tag">Costos y margen</span><span class="tag">Rutas de transporte</span><span class="tag">Métricas de redes</span></div>
-   <p class="lead" style="margin-top:22px;font-size:26px">chenek-balam-web.vercel.app/crm-el-chichonal</p>
+   <div class="kicker">Nuestro producto</div>
+   <h2>CRM El Chichonal</h2>
+   <p class="lead" style="font-size:27px">Un tablero con los <b>indicadores clave</b> del negocio. Datos del plan base:</p>
+   <div class="kgrid">
+    <div><b>$302,000</b><span>ingresos del mes</span></div>
+    <div><b>$128,108</b><span>costos fijos</span></div>
+    <div><b>$4,392</b><span>superávit</span></div>
+    <div class="warn"><b>3.4%</b><span>margen de seguridad</span></div>
+    <div><b>230</b><span>visitantes</span></div>
+    <div><b>7 / 10</b><span>pruebas superadas (V1)</span></div>
+   </div>
+   <p style="margin-top:20px;font-size:22px;color:var(--muted)">chenek-balam-web.vercel.app/crm-el-chichonal</p>
   </div>
  </div></div>
- <div class="foot"><span>Desarrollo</span><span>7</span></div>
+ <div class="foot"><span>Diseño y desarrollo · producto</span><span>8</span></div>
 </section>
 
-<!-- 8 DESARROLLO: REDES -->
-<section class="slide" data-notes="También apoyamos en la administración de Facebook y en la creación de una cuenta de TikTok, donde se pudiera compartir contenido relacionado con los destinos, recorridos y experiencias que ofrece la agencia. Además, orientamos a los encargados sobre la elaboración de fotografías, videos, publicaciones y horarios adecuados para cada plataforma. Para mantener la comunicación utilizamos WhatsApp y Zoom, debido a la distancia que existía entre nuestro equipo y la empresa.">
- <div class="pad">
-  <div class="kicker">Implementación</div>
-  <h2>Redes sociales y capacitación</h2>
-  <div class="cards c3">
-   <div class="card lagoon"><h3>Facebook</h3><p>Apoyo en la administración de la página «Servicios Turísticos Chichonal».</p></div>
-   <div class="card lagoon"><h3>TikTok</h3><p>Creación de la cuenta para compartir destinos, recorridos y experiencias.</p></div>
-   <div class="card lagoon"><h3>Comunicación a distancia</h3><p>WhatsApp y Zoom para coordinar con el socio desde Tuxtla.</p></div>
+<!-- 9 APP -->
+<section class="slide" data-notes="Además desarrollamos una aplicación sencilla y fácil de usar para que los encargados organicen sus actividades sin depender de herramientas complicadas. Se llama Chichonal Agenda y se instala en Android. Sirve para organizar y consultar contactos, con botón para llamar o escribir por WhatsApp; registrar información importante como precios o qué llevar al recorrido; planificar actividades; y organizar pendientes y recordatorios, que se marcan en rojo cuando vencen. Todo se consulta desde el celular.">
+ <div class="pad"><div class="split" style="grid-template-columns:1fr 1.1fr;gap:40px">
+  <div>
+   <div class="kicker">A) Aplicación digital de organización</div>
+   <h2>Chichonal Agenda</h2>
+   <p class="lead" style="font-size:27px">Una app <b>sencilla y fácil de usar</b> para organizar el trabajo sin herramientas complicadas.</p>
+   <ul class="ticks">
+    <li>Organización y consulta de <b>contactos</b> (llamar o WhatsApp en un toque)</li>
+    <li>Registro de <b>información importante</b></li>
+    <li>Planificación de <b>actividades</b> y recorridos</li>
+    <li><b>Pendientes y recordatorios</b> con aviso de vencidos</li>
+    <li>Consulta desde el <b>celular</b> (APK para Android)</li>
+   </ul>
   </div>
-  <div class="card" style="margin-top:26px;display:flex;gap:40px;align-items:center">
-   <h3 style="margin:0;min-width:300px">Orientamos a los encargados en:</h3>
-   <div><span class="tag">📷 Fotografías</span><span class="tag">🎬 Videos</span><span class="tag">📝 Publicaciones</span><span class="tag">🕒 Horarios por plataforma</span></div>
+  <div class="phones"><img src="/presentacion-el-chichonal/img/app-inicio.jpg" alt="App, pantalla de inicio"><img src="/presentacion-el-chichonal/img/app-pendientes.jpg" alt="App, pendientes"><img src="/presentacion-el-chichonal/img/app-contacto.jpg" alt="App, contacto"></div>
+ </div></div>
+ <div class="foot"><span>Diseño y desarrollo · app</span><span>9</span></div>
+</section>
+
+<!-- 10 REDES Y EVIDENCIAS -->
+<section class="slide" data-notes="También apoyamos en la administración de Facebook y en la creación de una cuenta de TikTok para compartir destinos, recorridos y experiencias. Orientamos a los encargados sobre fotografías, videos, publicaciones y horarios adecuados para cada plataforma, y nos comunicamos por WhatsApp y Zoom por la distancia. Estas fotos son el tipo de contenido que ahora sí se comparte.">
+ <div class="pad">
+  <div class="kicker">Aplicación · redes y capacitación</div>
+  <h2>Facebook, TikTok y contenido real</h2>
+  <div style="display:grid;grid-template-columns:1fr 1.5fr;gap:30px;margin-top:26px;height:600px">
+   <div style="display:flex;flex-direction:column;gap:18px">
+    <div class="card lagoon" style="padding:22px 26px"><h3>Facebook</h3><p>Administración de la página «Servicios Turísticos Chichonal».</p></div>
+    <div class="card lagoon" style="padding:22px 26px"><h3>TikTok</h3><p>Cuenta nueva para destinos, recorridos y experiencias.</p></div>
+    <div class="card lagoon" style="padding:22px 26px"><h3>Capacitación</h3><p>Fotos, videos, publicaciones y horarios. Comunicación por WhatsApp y Zoom.</p></div>
+   </div>
+   <div style="display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:1fr 1fr;gap:18px">
+    <div class="photo" style="grid-row:1/3;background-image:url(/presentacion-el-chichonal/img/grupo-bandera.jpg)"></div>
+    <div class="photo" style="background-image:url(/presentacion-el-chichonal/img/mirador.jpg)"></div>
+    <div class="photo" style="background-image:url(/presentacion-el-chichonal/img/grupo-crater.jpg)"></div>
+   </div>
   </div>
  </div>
- <div class="foot"><span>Implementación</span><span>8</span></div>
+ <div class="foot"><span>Fotos de recorridos compartidas por la agencia</span><span>10</span></div>
 </section>
 
-<!-- 9 EVIDENCIAS -->
-<section class="slide" data-notes="Este es el tipo de contenido que la agencia ya genera en sus recorridos y que ahora puede aprovechar: grupos en el mirador, la laguna del cráter, paisajes de Chapultenango. Un video sobre el volcán llegó a casi 3,900 vistas.">
- <div class="pad">
-  <div class="kicker">Evidencias</div>
-  <h2>El contenido que ahora sí se comparte</h2>
-  <div style="display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:290px 290px;gap:22px;margin-top:30px">
-   <div class="photo" style="grid-row:1/3;background-image:url(/presentacion-el-chichonal/img/grupo-bandera.jpg)"></div>
-   <div class="photo" style="background-image:url(/presentacion-el-chichonal/img/mirador.jpg)"></div>
-   <div class="photo" style="background-image:url(/presentacion-el-chichonal/img/grupo-crater.jpg)"></div>
-  </div>
- </div>
- <div class="foot"><span>Recorridos del socio al cráter del Chichonal · fotos compartidas por la agencia</span><span>9</span></div>
-</section>
-
-<!-- 10 RESULTADOS ANTES/DESPUÉS -->
-<section class="slide" data-notes="Después de implementar nuestras estrategias comenzamos a observar resultados favorables. En nuestros registros de seguimiento, las visualizaciones pasaron de 1,189 a 1,699, las interacciones de 25 a 34 y los seguidores nuevos de 3 a 13. En otro corte de estadísticas se registraron 2,427 visualizaciones, 408 interacciones, 11 conversaciones iniciadas y 5 seguidores nuevos.">
+<!-- 11 RESULTADOS -->
+<section class="slide" data-notes="Después de implementar nuestras estrategias observamos resultados favorables. En nuestros registros de seguimiento, las visualizaciones pasaron de 1,189 a 1,699, un 43 por ciento más; las interacciones de 25 a 34; y los seguidores nuevos de 3 a 13. En otro corte se registraron 2,427 visualizaciones, 408 interacciones y 11 conversaciones iniciadas. Y el panel de Meta de 28 días lo confirma: los seguidores nuevos pasaron de 7 a 21. Como límite, el panel no mide ventas: falta registrar cuántos mensajes terminan en reservación.">
  <div class="pad">
   <div class="kicker">Resultados · antes y después</div>
   <h2>La página empezó a moverse</h2>
-  <div class="big3">
+  <div class="big3" style="margin-top:24px">
    <div class="stat"><div class="l">Visualizaciones</div><div class="v">1,699 <small>de 1,189</small></div><span class="d">+43%</span></div>
    <div class="stat"><div class="l">Interacciones</div><div class="v">34 <small>de 25</small></div><span class="d">+36%</span></div>
    <div class="stat"><div class="l">Seguidores nuevos</div><div class="v">13 <small>de 3</small></div><span class="d">4.3 veces</span></div>
   </div>
-  <div class="card" style="margin-top:30px;display:flex;justify-content:space-between;align-items:center;gap:30px">
-   <h3 style="margin:0;font-size:28px">Otro corte de estadísticas</h3>
-   <div style="display:flex;gap:46px;font-size:24px;color:var(--muted)">
-    <div><b style="font-size:40px;color:var(--ink)">2,427</b><br>visualizaciones</div>
-    <div><b style="font-size:40px;color:var(--ink)">408</b><br>interacciones</div>
-    <div><b style="font-size:40px;color:var(--lava)">11</b><br>conversaciones</div>
-    <div><b style="font-size:40px;color:var(--ink)">5</b><br>seguidores</div>
-   </div>
+  <div class="cards c2" style="margin-top:24px">
+   <div class="card"><h3>Otro corte de estadísticas</h3><div style="display:flex;gap:34px;font-size:22px;color:var(--muted);margin-top:8px"><div><b style="font-size:38px;color:var(--ink)">2,427</b><br>visualiz.</div><div><b style="font-size:38px;color:var(--ink)">408</b><br>interacc.</div><div><b style="font-size:38px;color:var(--lava)">11</b><br>conversac.</div></div></div>
+   <div class="card"><h3>Panel de Meta · 28 días</h3><div style="display:flex;gap:34px;font-size:22px;color:var(--muted);margin-top:8px"><div><b style="font-size:38px;color:var(--ink)">6,647 → 7,397</b><br>visualizaciones</div><div><b style="font-size:38px;color:var(--lava)">7 → 21</b><br>seguidores</div></div></div>
   </div>
+  <p style="margin-top:18px;font-size:22px;color:var(--muted)"><b style="color:var(--ink)">Límite:</b> el panel no mide ventas; falta registrar cuántos mensajes terminan en reservación.</p>
  </div>
- <div class="foot"><span>Fuente: registros de seguimiento del equipo, Facebook, noviembre 2026</span><span>10</span></div>
-</section>
-
-<!-- 11 RESULTADOS META -->
-<section class="slide" data-notes="Esto lo confirma el propio panel de Meta en periodos de 28 días: las visualizaciones subieron de 6,647 a 7,397 y los seguidores nuevos pasaron de 7 a 21, es decir, se triplicaron. Aquí están las capturas del panel. Como límite, el panel no reporta ventas: todavía falta medir cuántos mensajes terminan en una reservación.">
- <div class="pad"><div class="split" style="grid-template-columns:1fr 1.05fr;gap:50px">
-  <div>
-   <div class="kicker">Resultados · panel de Meta</div>
-   <h2>Últimos 28 días</h2>
-   <div class="bars">
-    <div style="font-size:22px;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase">Visualizaciones</div>
-    <div class="bar"><span>1.ª consulta</span><div class="track"><div class="fill" style="--w:89.9%;background:#b9c7bd"></div></div><b>6,647</b></div>
-    <div class="bar"><span>3.ª consulta</span><div class="track"><div class="fill" style="--w:100%;background:var(--lagoon2)"></div></div><b>7,397</b></div>
-    <div style="font-size:22px;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-top:26px">Seguidores nuevos</div>
-    <div class="bar"><span>1.ª consulta</span><div class="track"><div class="fill" style="--w:33.3%;background:#b9c7bd"></div></div><b>7</b></div>
-    <div class="bar"><span>3.ª consulta</span><div class="track"><div class="fill" style="--w:100%;background:var(--lava)"></div></div><b>21</b></div>
-   </div>
-   <p class="lead" style="margin-top:22px;font-size:26px"><b>Límite:</b> el panel no mide ventas; falta registrar cuántos mensajes terminan en reservación.</p>
-  </div>
-  <div class="shots"><img src="/presentacion-el-chichonal/img/meta-1.jpg" alt="Panel de Meta, primera consulta"><img src="/presentacion-el-chichonal/img/meta-3.jpg" alt="Panel de Meta, tercera consulta"></div>
- </div></div>
- <div class="foot"><span>Capturas del panel profesional de Facebook · página «Servicios Turísticos Chichonal»</span><span>11</span></div>
+ <div class="foot"><span>Fuente: registros de seguimiento del equipo y panel profesional de Facebook, noviembre 2026</span><span>11</span></div>
 </section>
 
 <!-- 12 OPINIÓN DEL SOCIO -->
-<section class="slide dark" data-notes="También solicitamos la opinión de los encargados para conocer su experiencia con las herramientas implementadas. Su respuesta fue favorable: mencionaron que las estrategias sí les ayudaron, que ahora les resultaba más fácil organizarse y que las explicaciones fueron claras. También destacaron la importancia de las promociones en redes sociales como TikTok, Instagram y Facebook. Como recomendación, señalaron que todavía se puede mejorar la promoción y la atención al cliente. Esto es su opinión; el impacto medido lo vimos en los resultados anteriores.">
+<section class="slide dark" data-notes="También solicitamos la opinión de los encargados. Su respuesta fue favorable: mencionaron que las estrategias sí les ayudaron, que ahora les resulta más fácil organizarse y que las explicaciones fueron claras. Destacaron la importancia de las promociones en TikTok, Instagram y Facebook. Como recomendación, señalaron que todavía se puede mejorar la promoción y la atención al cliente. Esto es su opinión; el impacto medido lo vimos en la lámina anterior.">
  <div class="bgimg" style="background-image:url(/presentacion-el-chichonal/img/mirador.jpg);opacity:.18"></div>
  <div class="pad">
   <div class="kicker" style="color:var(--sulfur)">Opinión del socio</div>
@@ -294,7 +319,20 @@ body:hover #hud,#hud.show{opacity:1}
  <div class="foot"><span>Retroalimentación del socio (opinión, distinta del impacto medido)</span><span>12</span></div>
 </section>
 
-<!-- 13 CONCLUSIONES PERSONALES -->
+<!-- 13 VIDEO -->
+<section class="slide dark" data-notes="Ahora les presentamos nuestro video: es la bitácora del proyecto contada por sus líderes, con entrevistas y evidencias de diagnóstico, desarrollo, implementación y resultados.">
+ <div class="bgimg" style="background-image:url(/presentacion-el-chichonal/img/grupo-bandera.jpg);opacity:.25"></div>
+ <div class="pad" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">
+  <div class="kicker" style="color:var(--sulfur)">Video final</div>
+  <h1 style="font-size:82px;color:#fff">Nuestra bitácora en video</h1>
+  <div class="play">▶</div>
+  <div class="stages"><span>1 · Diagnóstico</span><span>2 · Desarrollo</span><span>3 · Implementación</span><span>4 · Resultados</span></div>
+  <p class="lead" style="margin-top:24px;color:#cfe0d6">Entrevistas, evidencias y datos de 13 semanas · 4 a 5 minutos</p>
+ </div>
+ <div class="foot"><span>Reproducir el video en este momento</span><span>13</span></div>
+</section>
+
+<!-- 14 CONCLUSIONES PERSONALES -->
 <section class="slide" data-notes="Ahora cada integrante comparte su conclusión personal: qué aportó, qué aprendió y cómo benefició nuestra solución al socio.">
  <div class="pad">
   <div class="kicker">Conclusiones personales</div>
@@ -306,23 +344,22 @@ body:hover #hud,#hud.show{opacity:1}
    <div class="member"><div class="n">Cruz Aguilar Miguel Ángel</div><div class="r">Enlace con el socio</div><ul><li>Qué aporté</li><li>Qué aprendí</li><li>Qué mejoraría</li></ul></div>
   </div>
  </div>
- <div class="foot"><span>Cada integrante expone su conclusión de viva voz</span><span>13</span></div>
+ <div class="foot"><span>Cada integrante expone su conclusión de viva voz</span><span>14</span></div>
 </section>
 
-<!-- 14 CONCLUSIÓN Y CIERRE -->
-<section class="slide dark" data-notes="Como equipo, este proyecto nos permitió comprender que la tecnología puede ser una herramienta muy importante para el crecimiento de una empresa, incluso cuando sus integrantes no tienen mucha experiencia en el ámbito digital. Aprendimos a trabajar en equipo, resolver dificultades de comunicación, utilizar herramientas tecnológicas y aplicar conocimientos de administración y marketing. Aunque todavía existen áreas de oportunidad, consideramos que logramos aportar una solución práctica que la empresa puede continuar utilizando. Finalmente, comprendimos que no se trata solamente de implementar herramientas digitales, sino de enseñar a utilizarlas y demostrar cómo pueden generar nuevas oportunidades de crecimiento. Gracias.">
+<!-- 15 CONCLUSIÓN Y CIERRE -->
+<section class="slide dark" data-notes="Como equipo, este proyecto nos permitió comprender que la tecnología puede ser una herramienta muy importante para el crecimiento de una empresa, incluso cuando sus integrantes no tienen mucha experiencia en el ámbito digital. Aprendimos a trabajar en equipo, resolver dificultades de comunicación, usar herramientas tecnológicas y aplicar álgebra lineal, administración y marketing. Aunque todavía hay áreas de oportunidad, dejamos un CRM y una app que la empresa puede seguir usando. Comprendimos que no se trata solo de implementar herramientas digitales, sino de enseñar a usarlas y demostrar cómo generan nuevas oportunidades de crecimiento. Gracias.">
  <div class="bgimg" style="background-image:url(/presentacion-el-chichonal/img/laguna.jpg);background-position:center 30%"></div>
  <div class="shade"></div>
  <div class="pad" style="display:flex;flex-direction:column;justify-content:center">
   <div class="kicker" style="color:var(--sulfur)">Conclusión</div>
   <h1 style="font-size:66px;max-width:960px;color:#fff">No basta con implementar herramientas digitales: hay que enseñar a usarlas.</h1>
-  <p class="lead" style="margin-top:26px;max-width:860px">Dejamos una <b>solución práctica</b> que la agencia puede seguir usando. Recomendación: <b>publicar con constancia</b>, responder rápido los mensajes y <b>medir cuántos terminan en reservación</b>.</p>
-  <h1 style="font-size:96px;color:var(--lagoon);margin-top:44px">¡Gracias!</h1>
-  <p style="margin-top:28px;font-size:19px;color:#a9c6b6;max-width:880px">Fuentes: panel profesional de Meta (Facebook) del socio; registros de seguimiento del Equipo 5; Anton y Rorres (2014), <i>Elementary Linear Algebra</i>; Lay et al. (2016), <i>Linear Algebra and Its Applications</i>.</p>
+  <p class="lead" style="margin-top:26px;max-width:860px">Dejamos un <b>CRM</b> y una <b>app</b> que la agencia puede seguir usando. Recomendación: <b>publicar con constancia</b>, responder el mismo día y <b>medir cuántos mensajes terminan en reservación</b>.</p>
+  <h1 style="font-size:96px;color:var(--lagoon);margin-top:40px">¡Gracias!</h1>
+  <p style="margin-top:24px;font-size:19px;color:#a9c6b6;max-width:880px">Fuentes: panel profesional de Meta (Facebook) del socio; bitácoras y registros de seguimiento del Equipo 5; Anton y Rorres (2014), <i>Elementary Linear Algebra</i>; Lay et al. (2016), <i>Linear Algebra and Its Applications</i>.</p>
  </div>
- <div class="foot"><span>Equipo 5 · Álgebra Lineal ApS</span><span>14</span></div>
+ <div class="foot"><span>Equipo 5 · Álgebra Lineal ApS</span><span>15</span></div>
 </section>
-
 </div></div>
 
 <div id="hud">
